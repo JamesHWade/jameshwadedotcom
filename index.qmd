@@ -502,6 +502,8 @@ Research scientist and analytical chemist at a large chemicals R&D organization 
 ::: {#bench}
 :::
 
+**Spaceship Earth** · [Build guide](spaceship-earth/) · [Digital twin](spaceship-earth/twin.html)
+
 ::: {.atlas-broadsheet}
 ::: {}
 ::: {.broadsheet-bar}

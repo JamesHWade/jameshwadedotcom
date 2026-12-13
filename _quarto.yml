@@ -9,6 +9,7 @@ project:
     - resume/
     - assets/
     - images/brand/
+    - spaceship-earth/
 
 website:
   title: "James H Wade"
