@@ -1622,6 +1622,23 @@ body.valley #showControls {
 [data-shows]:hover:enabled {
   background: #333257;
 }
+#hint:has(#musicPrompt:not([hidden])) > :is(i, #help) {
+  display: none;
+}
+#musicPrompt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-block: -8px;
+}
+#musicPrompt button {
+  pointer-events: auto;
+  font-size: 12px;
+  height: 34px;
+  padding-inline: 4px;
+  gap: 4px;
+  color: var(--tint);
+}
 #shows a {
   display: flex;
   align-items: center;
@@ -1708,7 +1725,10 @@ body.valley #showControls {
     <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
     <button id="reset" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
   </div>
-  <div id="hint"><i data-icon="mouse"></i><span id="help">Drag to orbit · Select a light to inspect</span></div>
+  <div id="hint">
+    <i data-icon="mouse"></i><span id="help">Drag to orbit · Select a light to inspect</span>
+    <span id="musicPrompt" hidden>Lights only · <button data-shows aria-haspopup="dialog">Choose a show with music <i data-icon="right"></i></button></span>
+  </div>
   <div id="stats">156 RGB <b>·</b> 11 RINGS</div>
   <div id="tip" hidden></div>
   <button id="mode" hidden></button>
@@ -1847,7 +1867,7 @@ body.valley #showControls {
 </section>
 <dialog id="shows" aria-labelledby="shows-heading">
   <div class="row">
-    <h2 id="shows-heading">Light shows</h2>
+    <h2 id="shows-heading">Shows with music</h2>
     <button class="icon close" aria-label="Close"><i data-icon="close"></i></button>
   </div>
   <a href="one-small-star.html"><i data-icon="music"></i>One Small Star<time datetime="PT1M36S">1:36</time></a>
@@ -5093,7 +5113,10 @@ void main(){
     scoreBufferId = null,
     decoding,
     decodingId,
-    playRequest = 0;
+    playRequest = 0,
+    starting = false,
+    audioClock = false,
+    previousSession;
   let chapterIndex = -1;
   let history = [], future = [], snapshot = JSON.stringify(show);
   const stepMs = () => source === 'file' ? fileSequence.stepMs : Shows.step;
@@ -5582,16 +5605,58 @@ void main(){
     setTab('editor');
     $('cueName').select();
   };
-  // Lights and audio take their time from the same AudioContext. Never count display refreshes.
+  // A silent preview must still advance when the browser has suspended audio.
   function clock() {
-    return ac ? ac.currentTime : performance.now() / 1000;
+    return audioClock ? ac.currentTime : performance.now() / 1000;
+  }
+  function musicSession(enabled) {
+    // WebKit normally treats Web Audio as ambient. Claim media playback only
+    // on an explicit music gesture and release it when stopped or muted.
+    try {
+      const session = navigator.audioSession;
+      if (!session) return;
+      if (enabled) {
+        previousSession ??= session.type;
+        session.type = 'playback';
+      } else if (previousSession !== undefined) {
+        session.type = previousSession;
+        previousSession = undefined;
+      }
+    } catch {
+      // Session routing is optional. The browser can still play Web Audio.
+    }
   }
   function context() {
-    if (!ac && window.AudioContext) ac = new AudioContext();
-    if (ac && ac.state === 'suspended') {
-      ac.resume().catch(() => notice('Audio is paused by the browser.'));
+    if (!ac || ac.state === 'closed') {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return null;
+      ac = new Audio();
+      ac.onstatechange = () => {
+        if (playing && audioClock && ac.state !== 'running') {
+          pause();
+          notice('Audio paused. Press Play to resume.');
+        }
+      };
     }
     return ac;
+  }
+  async function resumeContext() {
+    const audio = context();
+    if (!audio) throw Error('Audio unavailable');
+    if (audio.state === 'running') return;
+    // On mobile, resume() can remain pending after an interruption.
+    let timeout;
+    try {
+      await Promise.race([
+        audio.resume(),
+        new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(Error('Audio did not start')), 3000);
+        }),
+      ]);
+      if (audio.state !== 'running') throw Error('Audio paused');
+    } finally {
+      clearTimeout(timeout);
+    }
   }
   const tones = new Set();
   function stopSound() {
@@ -5642,28 +5707,36 @@ void main(){
     const symbol = started ? 'pause' : 'play', title = started ? 'Pause' : 'Play';
     buttonIcon('play', symbol, title + ' (Space)');
     buttonIcon('togglePlay', symbol, started ? title : cursor === length() - 1 ? 'Replay' : title);
+    const prompt = $('musicPrompt');
+    if (prompt) {
+      prompt.hidden = !started || source !== 'editor' || Boolean(selectedAudio || scoreAsset()?.data);
+    }
   }
   function pause() {
     ++playRequest;
+    starting = false;
     playing = false;
     stopSound();
+    musicSession(false);
     setTransport(false);
   }
   function startSound(offset) {
     stopSound();
-    base = clock() - offset;
     const music = selectedAudio || (wantsScore() ? scoreBuffer : null);
-    if (ac && music && offset < music.duration) {
-      track = ac.createBufferSource();
-      track.buffer = music;
-      track.connect(ac.destination);
-      track.start(0, offset);
+    audioClock = Boolean(music || clicks);
+    base = clock() - offset;
+    if (music && offset < music.duration) {
+      const next = ac.createBufferSource();
+      next.buffer = music;
+      next.connect(ac.destination);
+      next.start(0, offset);
+      track = next;
     }
     beat = Math.ceil(offset * show.bpm / 60 - 1e-6);
   }
   async function play() {
     if (source === 'live') return;
-    if (playing) {
+    if (playing || starting) {
       pause();
       return;
     }
@@ -5672,11 +5745,19 @@ void main(){
       cursor = 0;
       updateTime();
     }
-    context();
     const request = ++playRequest;
-    const asset = scoreAsset();
-    if (wantsScore() && (!scoreBuffer || scoreBufferId !== asset.id)) {
-      try {
+    const music = selectedAudio || wantsScore();
+    starting = true;
+    setTransport(true);
+    $('notice').hidden = true;
+    try {
+      if (music) musicSession(true);
+      if (music || clicks) {
+        await resumeContext();
+        if (request !== playRequest) return;
+      }
+      const asset = scoreAsset();
+      if (wantsScore() && scoreBufferId !== asset.id) {
         if (decodingId !== asset.id) {
           decoding = decodeMusic(asset);
           decodingId = asset.id;
@@ -5685,19 +5766,20 @@ void main(){
         if (request !== playRequest) return;
         scoreBuffer = decoded;
         scoreBufferId = asset.id;
-      } catch {
-        if (request !== playRequest) return;
-        scoreOn = false;
-        decoding = undefined;
-        decodingId = undefined;
-        syncMusic();
-        notice('The score could not load. Playing the lighting sequence silently.');
       }
+      if ((music || clicks) && ac.state !== 'running') throw Error('Audio paused');
+      startSound(cursor * stepMs() / 1000);
+      playing = true;
+      starting = false;
+      invalidate();
+    } catch {
+      if (request !== playRequest) return;
+      resetScoreCache();
+      pause();
+      notice(wantsScore()
+        ? 'Music couldn’t start. Press Play to retry or mute for lights only.'
+        : 'Audio couldn’t start. Press Play to retry.');
     }
-    playing = true;
-    startSound(cursor * stepMs() / 1000);
-    setTransport(true);
-    invalidate();
   }
   function metronome() {
     if (!clicks || !ac) return;
@@ -5797,8 +5879,10 @@ void main(){
   $('click').onclick = () => {
     clicks = !clicks;
     press('click', clicks);
-    context();
-    if (playing) startSound(cursor * stepMs() / 1000);
+    if (playing || starting) {
+      pause();
+      play();
+    }
   };
   $('music').onclick = () => {
     if (selectedAudio) {
@@ -5808,9 +5892,8 @@ void main(){
       return;
     }
     pause();
-    context();
     pick('audio/*', async (file) => {
-      if (!ac) throw Error('This browser cannot play a local audio track.');
+      if (!context()) throw Error('This browser cannot play a local audio track.');
       selectedAudio = await ac.decodeAudioData(await file.arrayBuffer());
       $('trackName').textContent = file.name + ' ×';
       syncMusic();
@@ -6167,7 +6250,7 @@ void main(){
       document.fullscreenElement ? 'Exit full screen' : 'Full screen',
     );
   $('scoreToggle').onclick = $('listen').onclick = () => {
-    const resume = playing;
+    const resume = playing || starting;
     pause();
     scoreOn = !scoreOn;
     syncMusic();
