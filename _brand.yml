@@ -43,7 +43,13 @@ color:
     vellum: "#FBF5E6"
     paper: "#FFFDF7"
     parchment-tint: "#F3EAD3"
+    parchment-soft: "#F7F0DE"
     ink-slate: "#16262E"
+    ink-soft: "#435760"
+    ink-faint: "#697B82"
+    border: "#D8CEB8"
+    border-soft: "#E7DFCC"
+    border-ink: "#243942"
     pine: "#19684B"
     copper: "#C9462E"
     ochre: "#B56E0C"
@@ -52,7 +58,14 @@ color:
     # Star Chart Night (Dark)
     midnight: "#101B24"
     night-paper: "#162531"
+    night-tint: "#1C2E3D"
+    night-soft: "#14222D"
     starlight: "#FAF2DF"
+    starlight-soft: "#B8CAD4"
+    starlight-faint: "#849DA9"
+    night-border: "#2B4252"
+    night-border-soft: "#213544"
+    night-border-ink: "#5A7D91"
     aurora: "#42E3AC"
     coral: "#F46E57"
     amber: "#F7B538"
@@ -120,11 +133,11 @@ typography:
     size: 0.88em
   monospace-inline:
     color:
-      light: copper
-      dark: coral
+      light: ink-slate
+      dark: starlight
     background-color:
       light: parchment-tint
-      dark: night-paper
+      dark: night-tint
   link:
     color:
       light: pine

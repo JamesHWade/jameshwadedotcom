@@ -652,8 +652,8 @@ main.content section > h4 { font-size: 1.1rem; font-weight: 720; margin: 1.7rem 
 #title-block-header.quarto-title-block.default .quarto-title-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 1.2rem; font-family: var(--sign); }
 #title-block-header .quarto-title-meta-heading { display: none; }
 #title-block-header .quarto-title-meta-contents p { margin: 0; font-size: 1.02rem; font-weight: 500; color: var(--s-ink-soft); }
-body:not(.atlas-page):not(.wide-page) main.content :is(p, li, td, .callout-body) a:not(.btn) { color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-body:not(.atlas-page):not(.wide-page) main.content :is(p, li, td, .callout-body) a:not(.btn):hover { color: var(--signal); }
+body:not(.atlas-page):not(.wide-page) main.content :is(p, li, td, .callout-body) a:not(.btn, .footnote-ref, .footnote-back) { color: inherit; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+body:not(.atlas-page):not(.wide-page) main.content :is(p, li, td, .callout-body) a:not(.btn, .footnote-ref, .footnote-back):hover { color: var(--signal); }
 main.content li::marker { color: var(--signal); }
 main.content blockquote { border-left: 3px solid var(--signal); margin: 1.6rem 0; padding: 0.1rem 0 0.1rem 1.3rem; color: var(--s-ink); font-style: italic; }
 main.content blockquote p:last-child { margin: 0; }
@@ -700,9 +700,19 @@ main.content table.table:not(.gt_table) { --bs-table-bg: transparent; --bs-table
 main.content table.table:not(.gt_table) th { font-family: var(--sign); font-weight: 720; border-bottom: 1px solid var(--s-ink); vertical-align: bottom; }
 main.content table.table:not(.gt_table) td { border-color: var(--s-border); vertical-align: top; }
 main.content table.table > :not(caption) > * > * { padding: 0.55rem 0.8rem 0.55rem 0; }
+/* On a phone a wide table scrolls inside itself, not the page. */
+@media (max-width: 700px) {
+  main.content table.table:not(.gt_table) { display: block; overflow-x: auto; }
+}
+/* Bold in a column of numbers marks the best value in the row. */
+main.content table.table td[style*="text-align: right"] strong { color: var(--c-pine); }
 main.content div:has(> .gt_table) { overflow-x: auto; }
 main.content .gt_table { background: transparent !important; color: var(--s-ink) !important; font-family: var(--sign) !important; border-color: var(--s-ink) !important; font-variant-numeric: tabular-nums; }
 main.content .gt_table :is(.gt_heading, .gt_title, .gt_subtitle, .gt_col_headings, .gt_col_heading, .gt_column_spanner_outer, .gt_row, .gt_group_heading, .gt_sourcenote, .gt_sourcenotes, .gt_footnote, .gt_footnotes, .gt_stub) { background: transparent !important; color: var(--s-ink) !important; border-color: var(--s-border) !important; }
+main.content .gt_table { font-size: 0.98rem !important; }
+main.content .gt_table .gt_title { font-size: 1.15rem !important; font-weight: 720 !important; }
+main.content .gt_table :is(.gt_subtitle, .gt_col_heading, .gt_column_spanner_outer) { font-size: 0.94rem !important; }
+main.content .gt_table :is(.gt_sourcenote, .gt_footnote) { font-size: 0.88rem !important; color: var(--s-ink-soft) !important; }
 main.content .callout { border: 0; border-left: 4px solid var(--c-lake); border-radius: 0 6px 6px 0; background: var(--c-lake-bg); margin: 1.6rem 0; }
 main.content .callout .callout-header { background: transparent; font-family: var(--sign); font-weight: 720; font-size: 1.05rem; color: var(--s-ink); padding: 0.8rem 1.1rem 0; opacity: 1; }
 main.content .callout .callout-body-container { font-size: 1.05rem; padding: 0.5rem 1.1rem 0.9rem; color: var(--s-ink); }
@@ -713,7 +723,8 @@ main.content .panel-tabset .nav-tabs { border-bottom: 2px solid var(--s-ink); ga
 main.content .panel-tabset .nav-link { font-family: var(--sign); font-weight: 650; color: var(--s-ink-soft); border: 0; border-radius: 5px 5px 0 0; padding: 0.45rem 0.9rem; background: transparent; }
 main.content .panel-tabset .nav-link.active { color: var(--s-bg); background: var(--s-ink); }
 main.content .panel-tabset .tab-content { border: 0; padding: 1rem 0 0; }
-main.content .footnotes { border-top: 1px solid var(--s-border); margin-top: 3rem; padding-top: 1rem; font-size: 1rem; }
+main.content .footnotes { font-size: 1rem; }
+main.content a:is(.footnote-ref, .footnote-back) { color: var(--signal); text-decoration: none; }
 main.content .footnotes hr { display: none; }
 main.content hr { border: 0; border-top: 1px solid var(--s-border-ink); opacity: 0.35; margin: 2.4rem 0; }
 

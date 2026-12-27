@@ -86,14 +86,32 @@ The site uses automatic light/dark mode via two custom SCSS files, not a Bootswa
 
 - **`custom.scss`** — Light theme. All colors, typography, spacing, and component styles.
 - **`custom-dark.scss`** — Dark theme. Overrides the color palette and component styles for dark backgrounds.
-- **`_brand.yml`** — Canonical color palette and font definitions. Both SCSS files should stay in sync with these values.
+- **`_brand.yml`** — Canonical color palette and font definitions. Both SCSS files mirror these values, and the R and Python chart helpers read them.
 - **`assets/site.css`** — Components. Use the variables from the SCSS files here, never raw colors, unless the color belongs to a drawing.
+- **`R/site_theme.R`** — For `ggplot2`: `theme_site()`, `scale_color_site()`, `scale_fill_site()`, `save_site_plot()`. For `gt`: `gt_theme_site()`.
+- **`python/site_theme.py`** — For `matplotlib`: `site_style()`, `style_axes()`, `save_site_figure()`. For `great_tables`: `style_great_table()`.
 
 Three typefaces, each with one job: National Park for headings, navigation, and labels; Newsreader for reading; JetBrains Mono for code only.
 
 Google Fonts are loaded via `include-in-header` in `_quarto.yml`. When modifying styles, edit the SCSS files. The `styles.css` file exists but is not actively used.
 
-When adding colors or changing the palette, update all three files: `_brand.yml`, `custom.scss`, and `custom-dark.scss`.
+When adding colors or changing the palette, update all three files: `_brand.yml`, `custom.scss`, and `custom-dark.scss`. The chart helpers pick up `_brand.yml` on their own.
+
+### Charts and tables in posts
+
+`save_site_plot()` and `save_site_figure()` write a `-light` and a `-dark` image, each on the page's own background color. Embed both, and Quarto shows the one that matches the theme:
+
+```markdown
+::: {.light-content}
+![Short visible caption.](images/my-plot-light.png){fig-alt="Detailed description."}
+:::
+
+::: {.dark-content}
+![Short visible caption.](images/my-plot-dark.png){fig-alt="Detailed description."}
+:::
+```
+
+Tables from `gt_theme_site()` and `style_great_table()` have a clear background, and `assets/site.css` recolors them for each theme. Pass `adaptive = FALSE` (`adaptive=False` in Python) when exporting one as an image.
 
 ## Quarto Extensions
 
