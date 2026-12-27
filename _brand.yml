@@ -46,7 +46,7 @@ color:
     ink-slate: "#16262E"
     pine: "#19684B"
     copper: "#C9462E"
-    ochre: "#C97D10"
+    ochre: "#B56E0C"
     lake: "#0D7A87"
     plum: "#7E3661"
     # Star Chart Night (Dark)
@@ -96,7 +96,7 @@ color:
 
 typography:
   fonts:
-    - family: Bricolage Grotesque
+    - family: National Park
       source: google
       weight: [400, 500, 600, 700, 800]
     - family: Newsreader
@@ -109,10 +109,10 @@ typography:
       style: [normal, italic]
   base:
     family: Newsreader
-    size: 1.05rem
-    line-height: 1.78
+    size: 1.09rem
+    line-height: 1.68
   headings:
-    family: Newsreader
+    family: National Park
     weight: 700
     line-height: 1.2
   monospace:

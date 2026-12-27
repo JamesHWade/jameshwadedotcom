@@ -1,0 +1,10 @@
+```{=html}
+<ul class="lines">
+<% for (const t of items) { %>
+  <li class="line">
+    <p class="line-when"><%- t.venue %></p>
+    <a class="line-title" href="<%= t.notes || t.slides || "talks.html" %>"><%- t.title %></a>
+  </li>
+<% } %>
+</ul>
+```

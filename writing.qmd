@@ -1,13 +1,18 @@
 ---
 title: "Writing"
-description: "Articles, runnable WebAssembly notebooks, and talk notes on R, Python, Shiny, and AI tooling."
+description: "Posts on R, Python, Shiny, and language models. Each peak below is one of them: left to right by date, taller when it runs longer."
 listing:
   contents: posts
   sort: "date desc"
-  categories: true
+  fields: [date, title, description, categories, word-count]
   sort-ui: false
-  filter-ui: true
-  template: templates/field-notes.ejs
+  filter-ui: [title, description, categories]
+  template: templates/writing.ejs
 page-layout: full
+body-classes: wide-page
 comments: false
+search: false
+include-after-body:
+  - text: |
+      <script src="assets/site.js" defer></script>
 ---

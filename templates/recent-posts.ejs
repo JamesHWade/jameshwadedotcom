@@ -1,0 +1,15 @@
+```{=html}
+<ul class="lines list">
+<% for (const item of items) { %>
+  <li class="line" <%= metadataAttrs(item) %>>
+    <p class="line-when listing-date"><%- item.date %></p>
+    <a class="line-title listing-title" href="<%- item.path %>"><%- item.title %></a>
+    <% if (item.description) { %><div class="line-blurb listing-description">
+```
+<%= item.description %>
+```{=html}
+    </div><% } %>
+  </li>
+<% } %>
+</ul>
+```

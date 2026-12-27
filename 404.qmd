@@ -1,0 +1,23 @@
+---
+pagetitle: "Off the map"
+page-layout: custom
+title-block-style: none
+toc: false
+comments: false
+search: false
+body-classes: atlas-page lost-page
+include-after-body:
+  - text: |
+      <script src="/assets/terrain.js" defer></script>
+      <script src="/assets/atlas.js" defer></script>
+---
+
+```{=html}
+<section class="atlas atlas-lost" id="atlas">
+  <canvas class="atlas-ground" aria-hidden="true"></canvas>
+  <div class="atlas-title">
+    <h1>You’ve paddled off the map.</h1>
+    <p>There’s no page at this address. <a href="/">Head back to the islands</a>, or try <a href="/writing.html">the writing</a>.</p>
+  </div>
+</section>
+```

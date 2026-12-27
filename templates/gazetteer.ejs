@@ -1,0 +1,27 @@
+```{=html}
+<%
+const isles = [
+  ["agents", "Agents and evaluation", "R packages for building with language models, most of them on top of ellmer."],
+  ["shiny", "Shiny and interfaces", "Apps, add-ins, and pages that open inside a chat."],
+  ["chem", "Analytical chemistry", "Instrument data, brought into R and Python."],
+  ["home", "Mid-Michigan", "Home, one lamp, five animals."]
+];
+%>
+<% for (const [key, name, line] of isles) { %>
+<section class="isle isle-<%= key %>">
+  <header class="isle-head">
+    <h3><%- name %></h3>
+    <p><%- line %></p>
+  </header>
+  <ul class="isle-list">
+  <% for (const p of items.filter((d) => d.island === key)) { const main = p.docs || p.page || p.repo; %>
+    <li class="entry" data-id="<%= p.id %>">
+      <a class="entry-name" href="<%= main %>"><%- p.title %></a>
+      <p class="entry-blurb"><%- p.blurb %></p>
+      <button type="button" class="entry-elev" data-goto="<%= p.id %>" aria-label="Find <%- p.title %> on the map"><%= p.commits ?? p.elevation %></button>
+    </li>
+  <% } %>
+  </ul>
+</section>
+<% } %>
+```

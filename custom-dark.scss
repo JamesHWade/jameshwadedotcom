@@ -16,14 +16,14 @@ $secondary: $coral;
 $light: $night-paper;
 $dark: $starlight;
 
-$font-family-sans-serif: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+$font-family-sans-serif: 'National Park', 'Avenir Next', system-ui, sans-serif;
 $font-family-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
 $font-family-monospace: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 $font-family-base: $font-family-serif;
-$headings-font-family: $font-family-serif;
+$headings-font-family: 'National Park', 'Avenir Next', system-ui, sans-serif;
 
-$font-size-base: 1.05rem;
-$line-height-base: 1.78;
+$font-size-base: 1.09rem;
+$line-height-base: 1.68;
 $headings-font-weight: 700;
 $headings-line-height: 1.2;
 $headings-color: $starlight;
@@ -91,4 +91,17 @@ body.quarto-dark {
 ::selection {
   background: rgba($amber, 0.28);
   color: $starlight;
+}
+
+:root,
+body.quarto-dark {
+  // Lake and shore: the homepage map, page headers, and footer
+  --water: #0B1A24;
+  --water-ink: #6FB9C6;
+  --halo: rgba(9, 20, 28, 0.88);
+  --shore: #091319;
+  --shore-far: #12303A;
+  --shore-ink: #FAF2DF;
+  --shore-soft: #93AAB4;
+  --signal: #F46E57;
 }
