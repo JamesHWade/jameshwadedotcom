@@ -1,5 +1,5 @@
 ---
-title: Bayesian Optimizaiton with Tidymodels
+title: Bayesian Optimization with Tidymodels
 format: html
 author: James H Wade
 date: 2023-01-01
@@ -13,7 +13,7 @@ categories:
   - torch
   - R
 execute: 
-  freeze: auto
+  freeze: true
 code-copy: true
 ---
 
