@@ -10,6 +10,7 @@ project:
     - assets/
     - images/brand/
     - spaceship-earth/
+    - _redirects
 
 website:
   title: "James H Wade"
