@@ -49,7 +49,7 @@
 
   let ground = null;
   let W = 0, H = 0, unit = 1, tall = false, dpr = 1, quality = 0;
-  let traceTop = 0, quiet = null;
+  let traceTop = 0, quiet = null, ridgeScale = 1, ridgeKey = "";
   const cam = { x: 0, y: 0, z: 1 };
   const camTo = { x: 0, y: 0, z: 1 };
   let flight = null;
@@ -85,6 +85,8 @@
       p.amp = 0.16 + 1.12 * p.rel;
       p.sigma = (16 + 22 * p.rel) * unit;
     }
+    if (places.length) ridgeScale = (tall ? 62 : 98) / Math.max(...places.map((p) => allRows(p.x, 1)));
+    ridgeKey = "";
     if (places.length) scanSpan = [Math.min(...places.map((p) => p.y)), Math.max(...places.map((p) => p.y))];
     if (!scan) scan = mix(scanSpan[0], scanSpan[1], 0.12);
     if (!open) Object.assign(camTo, { x: W / 2, y: H / 2, z: 1 });
@@ -154,8 +156,27 @@
   })();
 
   /* ---------------------------------------------- scan line and trace */
+  // The whole map collapsed onto one axis: what a one-dimensional run would show.
+  function allRows(x, smear) {
+    let sum = 0;
+    for (const p of places) {
+      const d = x - p.x, s = p.sigma * smear * (d > 0 ? 1.35 : 1);
+      sum += (p.amp / smear) * Math.exp((-0.5 * d * d) / (s * s));
+    }
+    return sum;
+  }
+  function drawRidge(h, base) {
+    const smear = broadening(logu);
+    const key = [cam.x, cam.z, smear, W].map((v) => v.toFixed(3)).join();
+    if (key === ridgeKey) return;
+    ridgeKey = key;
+    let d = `M0 ${h}`;
+    for (let x = 0; x <= W; x += 4) d += `L${x} ${(base - allRows((x - W / 2) / cam.z + cam.x, smear) * ridgeScale).toFixed(1)}`;
+    traceRidge.setAttribute("d", `${d}L${W} ${h}Z`);
+  }
+
   const scanWater = $(".scan-water"), scanLand = $(".scan-land"), scanHalo = $(".scan-halo");
-  const traceLine = $(".trace-line"), traceFill = $(".trace-fill"), traceLabels = $(".trace-labels");
+  const traceRidge = $(".trace-ridge"), traceLine = $(".trace-line"), traceFill = $(".trace-fill"), traceLabels = $(".trace-labels");
   const labels = traceLabels
     ? places.map((p) => {
         const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -174,6 +195,7 @@
     const rise = tall ? 44 : 64;
     const h = $(".atlas-trace").clientHeight;
     const base = h - 16;
+    drawRidge(h, base);
     let land = "", water = "", trace = `M0 ${base}`, on = false, wet = false;
     // Over open water the scan line is only a dotted hint; stop it short of the title.
     const from = !open && quiet && sy > quiet[1] - 12 && sy < quiet[3] + 8 ? quiet[2] + 18 : 0;
@@ -225,7 +247,7 @@
     const water = $(".water-name");
     if (water) {
       const [x, y] = toScreen(water._x, water._y);
-      water.style.visibility = cam.z > 1.02 && y < 110 ? "hidden" : ""; // clear of the menu
+      water.style.visibility = cam.z > 1.02 && (y < 110 || y > traceTop - 30) ? "hidden" : ""; // clear of the menu
       water.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%,-50%) rotate(-7deg) scale(${cam.z})`;
     }
     if (light) light._place();
@@ -293,6 +315,7 @@
     const next = places[(i + 1) % places.length];
     sheet.replaceChildren($("template", p.el).content.cloneNode(true));
     sheet.dataset.island = p.el.dataset.island;
+    sheet.insertAdjacentHTML("afterbegin", '<button type="button" class="sheet-close sheet-back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>');
     sheet.insertAdjacentHTML("beforeend", `<div class="sheet-nav"><button type="button" class="sheet-back">Back to the map</button><button type="button" class="sheet-next">Next: ${next.name}</button></div>`);
     if (p.id === "menagerie") sheet.querySelector(".sheet-blurb").insertAdjacentElement("afterend", animals());
     sheet.hidden = false;

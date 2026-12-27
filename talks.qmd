@@ -7,7 +7,4 @@ listing:
 page-layout: full
 body-classes: wide-page
 comments: false
-include-after-body:
-  - text: |
-      <script src="assets/site.js" defer></script>
 ---

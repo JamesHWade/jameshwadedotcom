@@ -12,7 +12,4 @@ page-layout: full
 body-classes: wide-page
 comments: false
 search: false
-include-after-body:
-  - text: |
-      <script src="assets/site.js" defer></script>
 ---

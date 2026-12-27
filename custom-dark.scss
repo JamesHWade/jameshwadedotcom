@@ -97,10 +97,13 @@ body.quarto-dark {
 body.quarto-dark {
   // Lake and shore: the homepage map, page headers, and footer
   --water: #0B1A24;
+  --ridge: #17333F;
   --water-ink: #6FB9C6;
   --halo: rgba(9, 20, 28, 0.88);
   --shore: #091319;
   --shore-far: #12303A;
+  --shore-lamp: #FFC65C;
+  --shore-glow: 0 0 5px 1px rgba(255, 190, 80, 0.75), 0 0 26px 9px rgba(255, 170, 60, 0.28);
   --shore-ink: #FAF2DF;
   --shore-soft: #93AAB4;
   --signal: #F46E57;

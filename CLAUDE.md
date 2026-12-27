@@ -38,9 +38,9 @@ Deployment is automated: push to `main` triggers GitHub Actions → Quarto rende
 
 The map treats the projects as a two-dimensional chromatogram. Each project is a peak, and its height comes from its commit count.
 
-- **`assets/terrain.js`** — WebGL2 renderer (`window.Terrain`) in three passes: height field, shaded relief, then water, weather, and night lights. It knows nothing about projects or the page
-- **`assets/atlas.js`** — Everything around the terrain: layout, camera, scan line and chromatogram trace, flow-rate control, field sheets, canoe, landmarks
-- **`assets/site.js`** — Small behaviors for Writing (peaks and entries highlight together) and Talks (YouTube loads on click)
+- **`assets/terrain.js`** — WebGL2 renderer (`window.Terrain`) in three passes: height field (peaks, then slope-following erosion), shaded relief, then water, weather, and night lights. It knows nothing about projects or the page
+- **`assets/atlas.js`** — Everything around the terrain: layout, camera, scan line and chromatogram trace, the pale ridge behind it (the whole map summed to one dimension), flow-rate control, field sheets, canoe, landmarks
+- **`assets/site.js`** — Loaded on every page. Writing (peaks and entries highlight together), Talks (YouTube loads on click), the chromatogram beside a post's table of contents (one peak per section, sized by word count, filled as you read), and the title that carries across from a list to its post
 
 To add a project, add an entry to `data/atlas.yml` with `wide` and `tall` positions, then check the map at desktop and phone widths. Peaks placed too close together merge into one.
 
@@ -51,7 +51,7 @@ quarto render && uv run scripts/capture-map.py        # redo the stills and imag
 
 The flow control uses the van Deemter equation with the default column from `van-deemter-lab` (A = 8, B = 6, C = 6, 150 mm). Peaks widen by the square root of plate height over its minimum.
 
-Browsers without WebGL2 get `images/atlas-day.webp` or `images/atlas-night.webp` with live labels. Readers who ask for reduced motion get a still map that jumps between places.
+Browsers without WebGL2 get `images/atlas-day.webp` or `images/atlas-night.webp` with live labels. The island beside each project list is cropped from the same stills, so if an island moves, redo the stills and adjust its `--x --y --w --h` in `assets/site.css`. Readers who ask for reduced motion get a still map that jumps between places.
 
 ## Writing Posts
 

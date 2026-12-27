@@ -6,6 +6,14 @@ const isles = [
   ["chem", "Analytical chemistry", "Instrument data, brought into R and Python."],
   ["home", "Mid-Michigan", "Home, one lamp, five animals."]
 ];
+// The same tailed peak as the map, to the same scale.
+const most = Math.max(...items.map((d) => d.commits || 0));
+const peak = (p) => {
+  const rel = p.height || Math.sqrt(p.commits / most), a = 4 + 26 * rel, sg = 3.2 + 3 * rel;
+  let d = "";
+  for (let x = 0; x <= 56; x += 1) { const u = x - 24, s = u > 0 ? sg * 1.35 : sg; d += (x ? "L" : "M") + x + " " + (33 - a * Math.exp(-0.5 * u * u / (s * s))).toFixed(1); }
+  return d;
+};
 %>
 <% for (const [key, name, line] of isles) { %>
 <section class="isle isle-<%= key %>">
@@ -18,7 +26,7 @@ const isles = [
     <li class="entry" data-id="<%= p.id %>">
       <a class="entry-name" href="<%= main %>"><%- p.title %></a>
       <p class="entry-blurb"><%- p.blurb %></p>
-      <button type="button" class="entry-elev" data-goto="<%= p.id %>" aria-label="Find <%- p.title %> on the map"><%= p.commits ?? p.elevation %></button>
+      <button type="button" class="entry-elev" data-goto="<%= p.id %>" aria-label="Find <%- p.title %> on the map"><svg viewBox="0 0 56 34" aria-hidden="true"><path class="ep-fill" d="<%= peak(p) %>L56 34L0 34Z"/><path class="ep-line" d="<%= peak(p) %>"/></svg><span><%= p.commits ?? p.elevation %></span></button>
     </li>
   <% } %>
   </ul>

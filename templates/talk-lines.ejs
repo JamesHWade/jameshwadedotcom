@@ -1,9 +1,10 @@
 ```{=html}
 <ul class="lines">
-<% for (const t of items) { %>
-  <li class="line">
+<% const still = items.find((t) => t.video);
+   for (const t of items) { %>
+  <li class="line<%= t === still ? " has-still" : "" %>">
     <p class="line-when"><%- t.venue %></p>
-    <a class="line-title" href="<%= t.notes || t.slides || "talks.html" %>"><%- t.title %></a>
+    <a class="line-title" href="<%= t.notes || t.slides || "talks.html" %>"><%- t.title %><% if (t === still) { %><img class="line-still" src="<%= t.still %>" alt="" loading="lazy" width="960" height="540"><% } %></a>
   </li>
 <% } %>
 </ul>

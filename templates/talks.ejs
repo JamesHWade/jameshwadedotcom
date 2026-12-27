@@ -3,14 +3,18 @@
 <% for (const t of items) { %>
   <li class="talk<%= t.video ? " has-video" : "" %>">
     <div class="talk-text">
-      <p class="talk-when"><%- t.venue %>, <%- t.when %></p>
-      <h2 class="talk-title"><%- t.title %></h2>
+      <div class="talk-head">
+        <p class="talk-when"><%- t.venue %>, <%- t.when %></p>
+        <h2 class="talk-title"><%- t.title %></h2>
+      </div>
+      <div class="talk-body">
       <p class="talk-blurb"><%- t.blurb %></p>
       <% if (t.slides || t.notes || t.repo) { %><p class="talk-links">
         <% if (t.slides) { %><a href="<%= t.slides %>">Slides</a><% } %>
         <% if (t.notes) { %><a href="<%= t.notes %>">Annotated notes</a><% } %>
         <% if (t.repo) { %><a href="<%= t.repo %>">Repository</a><% } %>
       </p><% } %>
+      </div>
     </div>
     <% if (t.video) { %><a class="video" href="https://www.youtube.com/watch?v=<%= t.video %>" data-video="<%= t.video %>" aria-label="Play video: <%- t.title %>"><img src="<%= t.still %>" alt="" loading="lazy" width="960" height="540"><span class="video-play" aria-hidden="true"></span></a><% } %>
   </li>

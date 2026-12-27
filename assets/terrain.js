@@ -30,32 +30,55 @@
   uniform vec4 uP[${MAX}]; uniform vec4 uQ[${MAX}];
   out vec4 o;
   ${NOISE}
-  void main(){
-    vec2 s = vec2(gl_FragCoord.x, gl_FragCoord.y);
-    vec2 w = uCam.xy + (s - .5*uSize)/uCam.z;
+  // Height before erosion, in world pixels. Fills the region weights as it goes.
+  float ground(vec2 w, out vec4 reg, out float pin){
     vec2 u = w/uUnit;
     // Bend the coordinates so coasts wander, but pin every summit in place.
-    float pin = 1.;
+    pin = 1.;
     for(int i=0;i<uN;i++){ vec2 d=(w-uP[i].xy)/(uP[i].w*.55); pin *= 1.-exp(-dot(d,d)); }
     vec2 bend = (vec2(fbm(u*.0105+3.1,4), fbm(u*.0105+41.7,4))-.5)*86.*uUnit;
     vec2 q = w + bend*mix(.25,1.,pin);
-    float h=0., shelf=0.; vec4 reg=vec4(0.);
+    float h=0., shelf=0.; reg=vec4(0.);
     for(int i=0;i<uN;i++){
       vec2 d = q-uP[i].xy; float sg=uP[i].w;
       float sx = sg*uSmear*(d.x>0. ? 1.+uQ[i].y : 1.);
-      float g = exp(-.5*(d.x*d.x/(sx*sx)+d.y*d.y/(sg*sg)));
+      float r2 = d.x*d.x/(sx*sx)+d.y*d.y/(sg*sg);
+      // A Gaussian summit is flat on top. Blend in a cusp so peaks come to a point.
+      float g = mix(exp(-.5*r2), exp(-1.15*sqrt(r2+.012)), .46);
       float b = exp(-.5*(d.x*d.x/(sx*sx*4.6)+d.y*d.y/(sg*sg*4.2)));
       h += uP[i].z*g/uSmear; shelf += uQ[i].z*b/uSmear;
       float rw = (g+b*.6)+1e-9*exp(-length(d)/(400.*uUnit)); int r=int(uQ[i].x+.5);
       if(r==0) reg.x+=rw; else if(r==1) reg.y+=rw; else if(r==2) reg.z+=rw; else reg.w+=rw;
     }
-    float base = h + shelf;
-    float rough = fbm(u*.019+9.,4)-.5;
-    float rid = 1.-abs(2.*fbm(u*.0145+23.,4)-1.);
-    float env = smoothstep(.03,.30,base);
+    return h + shelf;
+  }
+  // Gullies: stripes that run along dir's normal, jittered cell by cell so they
+  // fork and end. Returns height and its derivative.
+  vec3 gully(vec2 p, vec2 dir){
+    vec2 ip=floor(p), fp=p-ip; vec3 v=vec3(0.); float wt=0.;
+    for(int i=-2;i<=1;i++) for(int j=-2;j<=1;j++){
+      vec2 c=vec2(i,j); vec2 pp=fp+c-.5*vec2(h21(ip-c+19.),h21(ip-c+83.));
+      float k=exp(-2.*dot(pp,pp)); float m=dot(pp,dir)*6.28318; wt+=k;
+      v+=vec3(cos(m),-sin(m)*dir)*k;
+    }
+    return v/wt;
+  }
+  void main(){
+    vec2 w = uCam.xy + (gl_FragCoord.xy - .5*uSize)/uCam.z, u = w/uUnit;
+    vec4 reg, skip; float pin, no;
+    float base = ground(w, reg, pin);
+    float dx = 2.4*uUnit;
+    vec2 slope = vec2(ground(w+vec2(dx,0.),skip,no), ground(w+vec2(0.,dx),skip,no))-base;
+    slope *= 66./2.4;
+    float env = smoothstep(.10,.42,base);
+    // Water runs downhill, so the gullies do too: each octave turns with the one before.
+    vec2 dir = vec2(slope.y,-slope.x); dir *= 1.35/sqrt(.12+dot(dir,dir));
+    vec3 cut = vec3(0.); float a=.5, f=1.;
+    for(int k=0;k<4;k++){ cut += gully(u*f/33.+7.7, dir+vec2(cut.z,-cut.y)*.8)*a; a*=.40; f*=2.; }
+    float steep = smoothstep(.10,.9,length(slope));
     float e = base - .235;
-    e += rough*.24*env;
-    e += (rid-.74)*.50*smoothstep(.05,.7,base)*(1.-exp(-pin*2.2))*min(base,.9);
+    e += (fbm(u*.019+9.,4)-.5)*.20*smoothstep(.03,.30,base);
+    e += (cut.x-.06)*.23*env*steep*min(base*1.25,1.);
     reg /= max(dot(reg,vec4(1.)),1e-12);
     o = vec4(e, reg.xyz);
   }`;
@@ -103,16 +126,17 @@
     vec3 shade = mix(vec3(.50,.55,.75),vec3(1.),smoothstep(.10,.80,lit));
     vec3 day = c*shade + vec3(.10,.085,.03)*smoothstep(.80,1.2,lit);
     vec3 brown=vec3(.36,.22,.14);
-    float fade=smoothstep(.5,.02,length(g)*uUnit*18.);
-    day = mix(day,brown,line(h,.075,.55)*.36*smoothstep(.02,.06,h));
-    day = mix(day,brown,line(h,.375,.85)*.46*smoothstep(.1,.2,h));
+    // Contours crowd together on steep ground, so let the minor ones go there.
+    float gentle=smoothstep(2.3,.7,length(g)*zs);
+    day = mix(day,brown,line(h,.075,.55)*mix(.10,.34,gentle)*smoothstep(.02,.06,h));
+    day = mix(day,brown,line(h,.375,.85)*.40*smoothstep(.1,.2,h));
 
     // ---- night
     vec3 ink=pick(uInkN,w);
     vec3 nL=normalize(vec3(.5,.7,.5)); float nd=clamp(dot(n,nL),0.,1.);
     vec3 night = mix(vec3(.055,.105,.135),ink*.17+vec3(.03,.06,.08),.65)*(.45+1.15*nd*nd);
     night += ink*.05*smoothstep(.3,1.2,h);
-    night = mix(night,ink,line(h,.075,.5)*.16*smoothstep(.02,.06,h));
+    night = mix(night,ink,line(h,.075,.5)*mix(.09,.17,gentle)*smoothstep(.02,.06,h));
     night = mix(night,ink,line(h,.375,.75)*.42*smoothstep(.1,.2,h));
 
     // ---- pines: small upright trees on a jittered grid, drawn back to front
@@ -180,9 +204,9 @@
     // ink the coastline
     float shore=1.-smoothstep(.35,1.35,abs(h)/max(fwidth(h),1e-5)/k*1.);
     col=mix(col,mix(vec3(.10,.25,.29),vec3(.42,.66,.70),uNight),shore*mix(.72,.5,uNight));
-    // cloud shadow
-    float cl=smoothstep(.50,.80,fbm(u*.0028+vec2(uT*.011,uT*.004),3));
-    col*=1.-cl*.10*(1.-uNight);
+    // cloud shadow: it reads on land, and only just tints open water
+    float cl=smoothstep(.46,.86,fbm(u*.0028+vec2(uT*.011,uT*.004),3))*(1.-uNight);
+    col*=1.-cl*mix(vec3(.045,.028,.018),vec3(.15,.13,.10),r.a);
     // lamplight after dark: one warm pool per summit, shaped by the slope
     vec2 g=vec2(dFdx(h),dFdy(h))*k; vec3 warm=vec3(1.,.74,.36); float glow=0.;
     for(int i=0;i<uN;i++){ if(uQ[i].w<=0.) continue; vec2 dd=(uP[i].xy-wpos)/uUnit; float l2=dot(dd,dd);

@@ -254,7 +254,7 @@ body.atlas-page #quarto-header .navbar { background: transparent !important; }
   text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 5px var(--halo), 1px 1px 0 var(--halo), -1px -1px 0 var(--halo), 1px -1px 0 var(--halo), -1px 1px 0 var(--halo);
   cursor: pointer;
 }
-.place-text small { font-size: 0.8em; font-weight: 500; margin-left: 0.4em; font-variant-numeric: tabular-nums; }
+.place-text small { font-size: 0.8em; font-weight: 650; margin-left: 0.4em; font-variant-numeric: tabular-nums; }
 .place-mark {
   flex: none;
   width: 13px;
@@ -309,6 +309,7 @@ body.quarto-dark .canoe-boat { filter: brightness(0.82); }
 
 /* The trace is the shoreline: page below, lake above. */
 .atlas-trace { position: absolute; z-index: 2; left: 0; bottom: -1px; width: 100%; height: 150px; overflow: visible; pointer-events: none; }
+.trace-ridge { fill: var(--ridge); transition: fill 0.9s; }
 .trace-fill { fill: var(--s-bg); transition: fill 0.9s; }
 .trace-line { fill: none; stroke: var(--signal); stroke-width: 2.2; stroke-linejoin: round; }
 .trace-labels text { font-family: var(--sign); font-size: 13px; font-weight: 700; fill: var(--s-ink); paint-order: stroke; stroke: var(--halo); stroke-width: 4px; stroke-linejoin: round; }
@@ -337,7 +338,10 @@ body.quarto-dark .canoe-boat { filter: brightness(0.82); }
 .sheet[data-island="home"] { --isle: var(--c-plum); }
 .sheet-where { font-family: var(--sign); font-weight: 700; font-size: 0.95rem; color: var(--isle); margin: 0 0 0.3rem; }
 .sheet h2.sheet-title { font-size: 2.3rem; border: 0; padding: 0; font-weight: 780; line-height: 1; letter-spacing: -0.01em; margin: 0; color: var(--s-ink); overflow-wrap: anywhere; }
-.sheet-title:focus { outline: none; }
+.sheet h2.sheet-title:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+.sheet-close { position: absolute; top: 0.8rem; right: 0.8rem; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--s-ink-soft); }
+.sheet-close:hover { background: var(--s-tint); color: var(--s-ink); }
+.sheet-close svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .sheet-elev { font-family: var(--sign); font-weight: 500; font-size: 1rem; margin: 0.4rem 0 0.8rem; color: var(--s-ink-soft); }
 .sheet-elev::before { content: ""; display: inline-block; width: 11px; height: 9px; margin-right: 6px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .sheet-blurb { font-size: 1.12rem; line-height: 1.5; margin: 0 0 1rem; }
@@ -389,23 +393,46 @@ body.quarto-dark .atlas.no-ground { background-image: url(../images/atlas-night.
 /* ------------------------------------------------------- below the lake */
 .shore { padding: clamp(3rem, 7vw, 5.5rem) var(--edge) 6rem; }
 .shore h2, .shore h2.anchored { font-size: clamp(1.8rem, 2.9vw, 2.5rem); font-weight: 760; letter-spacing: -0.01em; line-height: 1.08; margin: 0 0 0.9rem; padding: 0; border: 0; color: var(--s-ink); }
-.shore-head p { font-size: 1.22rem; line-height: 1.52; max-width: 36em; margin: 0; }
+.shore-head { display: grid; grid-template-columns: 6fr 5fr; column-gap: clamp(32px, 6vw, 96px); align-items: start; }
+.shore-head > h2 { grid-column: 1; }
+.shore-head > p { grid-column: 1; font-size: 1.22rem; line-height: 1.52; max-width: 34em; margin: 0; }
+.legend { grid-column: 2; grid-row: 1 / 4; margin: 0.35rem 0 0; display: grid; gap: 0.55rem; }
+.legend > div { display: grid; grid-template-columns: 52px 1fr; gap: 0.9rem; align-items: center; }
+.legend dt { margin: 0; line-height: 0; }
+.legend dt svg { width: 52px; height: 32px; overflow: visible; }
+.legend dd { margin: 0; font-family: var(--sign); font-weight: 500; font-size: 1rem; line-height: 1.32; color: var(--s-ink); }
+.lg-ink { fill: var(--s-ink); }
+.lg-line { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.lg-ridge { fill: var(--ridge); }
 
 .isle { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: 0 clamp(24px, 4vw, 64px); padding-top: 2.4rem; --isle: var(--c-pine); }
 .isle-agents { --isle: var(--c-ochre); }
 .isle-shiny { --isle: var(--c-copper); }
 .isle-home { --isle: var(--c-plum); }
-.isle-head h3 { font-size: 1.35rem; font-weight: 740; line-height: 1.15; color: var(--isle); margin: 0.75rem 0 0.35rem; }
+.isle-head { align-self: start; position: sticky; top: 1.5rem; }
+/* Each island, cropped from the drawn map. All four share one scale: --map is
+   the full map's width, and --x --y --w --h are the crop as fractions of it. */
+.isle-head { --map: 690px; }
+.isle-head::before { content: ""; display: block; width: calc(var(--map) * var(--w)); height: calc(var(--map) * var(--h)); margin-left: -0.9rem; background: url(../images/atlas-day.webp) calc(var(--map) * var(--x) * -1) calc(var(--map) * var(--y) * -1) / var(--map) auto no-repeat; -webkit-mask: radial-gradient(closest-side, #000 80%, transparent); mask: radial-gradient(closest-side, #000 80%, transparent); }
+body.quarto-dark .isle-head::before { background-image: url(../images/atlas-night.webp); }
+.isle-agents { --x: 0.55; --y: 0.027; --w: 0.45; --h: 0.357; }
+.isle-shiny { --x: 0.2514; --y: 0.2864; --w: 0.3571; --h: 0.3214; }
+.isle-chem { --x: 0.6; --y: 0.3729; --w: 0.3429; --h: 0.2071; }
+.isle-home { --x: 0.04; --y: 0.425; --w: 0.2214; --h: 0.1714; }
+.isle-head h3 { font-size: 1.35rem; font-weight: 740; line-height: 1.15; color: var(--isle); margin: 0.4rem 0 0.35rem; }
 .isle-head p { font-size: 1.02rem; line-height: 1.42; color: var(--s-ink-soft); margin: 0; max-width: 22em; }
 .isle-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--isle); }
-.entry { display: grid; grid-template-columns: minmax(150px, 3fr) 7fr auto; gap: 0 1.6rem; align-items: baseline; padding: 0.85rem 0 0.8rem; border-bottom: 1px solid var(--s-border); }
+.entry { display: grid; grid-template-columns: minmax(150px, 3fr) 7fr 140px; gap: 0 1.6rem; align-items: start; padding: 0.85rem 0 0.8rem; border-bottom: 1px solid var(--s-border); }
 .entry-name { font-family: var(--sign); font-weight: 720; font-size: 1.24rem; line-height: 1.2; color: var(--s-ink); text-decoration: none; }
 .entry-name:hover { color: var(--isle); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .entry-blurb { margin: 0; font-size: 1.06rem; line-height: 1.45; }
-.entry-elev { border: 0; background: none; padding: 0.15rem 0 0.15rem 0.5rem; min-width: 5.4rem; text-align: right; font: 500 1rem var(--sign); font-variant-numeric: tabular-nums; color: var(--s-ink-soft); white-space: nowrap; }
-.entry-elev::before { content: ""; display: inline-block; width: 10px; height: 8.5px; margin-right: 6px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
-.entry-elev:hover { color: var(--signal); }
-.entry-elev:hover::before { transform: translateY(-2px) scale(1.35); }
+.entry-elev { display: grid; grid-template-columns: 56px minmax(2.6rem, 1fr); align-items: end; gap: 0.5rem; border: 0; background: none; padding: 0; text-align: left; font: 500 1rem/1.2 var(--sign); font-variant-numeric: tabular-nums; color: var(--s-ink-soft); white-space: nowrap; }
+.entry-elev svg { width: 56px; height: 34px; overflow: visible; }
+.ep-line { fill: none; stroke: var(--isle); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.ep-fill { fill: var(--isle); opacity: 0.13; transition: opacity 0.2s; }
+.entry-elev:hover, .entry-elev:focus-visible { color: var(--s-ink); }
+.entry-elev:hover .ep-fill, .entry-elev:focus-visible .ep-fill { opacity: 0.45; }
+.entry-elev:hover span { text-decoration: underline; text-underline-offset: 3px; }
 
 .shore-pair { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem clamp(32px, 6vw, 96px); margin-top: 5.5rem; }
 .lines { list-style: none; margin: 0; padding: 0; }
@@ -415,14 +442,29 @@ body.quarto-dark .atlas.no-ground { background-image: url(../images/atlas-night.
 .line-title:hover, .line.is-lit .line-title { color: var(--signal); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .line-blurb { margin-top: 0.2rem; font-size: 1.05rem; line-height: 1.45; max-width: 38em; }
 .line-blurb p { margin: 0; }
+/* The newest post leads; the rest follow as a short list. */
+#listing-notes .line:first-child .line-title { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.12; }
+#listing-notes .line:first-child .line-blurb { font-size: 1.2rem; margin-top: 0.4rem; }
+#listing-notes .line:first-child { padding: 1.2rem 0 1.4rem; }
+#listing-notes .line:not(:first-child) { display: grid; grid-template-columns: 8.2rem 1fr; align-items: baseline; }
+#listing-notes .line:not(:first-child) .line-blurb { display: none; }
+.line-still { display: block; width: 100%; height: auto; border-radius: 6px; margin: 0.7rem 0 0.3rem; }
 .more { margin: 0.6rem 0 0; }
 a.more, .more a, p:has(> .more) a { font-family: var(--sign); font-weight: 700; font-size: 1.05rem; color: var(--c-pine); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 @media (max-width: 860px) {
   .isle { grid-template-columns: 1fr; gap: 0.9rem; padding-top: 2.6rem; }
-  .isle-head h3 { margin-top: 0; }
+  .shore-head { grid-template-columns: 1fr; }
+  .legend { grid-column: 1; grid-row: auto; margin-top: 1.8rem; }
+  .isle-head { position: static; display: grid; grid-template-columns: 132px 1fr; column-gap: 0.6rem; align-items: center; }
+  .isle-head { --map: 310px; }
+  .isle-head::before { grid-row: 1 / 3; justify-self: center; }
+  .isle-head h3 { margin: 0; align-self: end; }
+  .isle-head p { align-self: start; }
+  #listing-notes .line:not(:first-child) { grid-template-columns: 1fr; }
   .entry { grid-template-columns: 1fr auto; row-gap: 0.15rem; }
   .entry-blurb { grid-column: 1 / -1; grid-row: 2; }
+  .entry-elev { align-self: center; }
   .shore-pair { grid-template-columns: 1fr; margin-top: 4rem; }
 }
 
@@ -474,6 +516,8 @@ body.quarto-dark .elution-fill { fill: color-mix(in srgb, var(--water-ink) 20%, 
 .talks { list-style: none; margin: 1.6rem 0 0; padding: 0; }
 .talk { display: grid; grid-template-columns: 1fr; gap: 1.2rem clamp(28px, 5vw, 80px); padding: 2.2rem 0; border-top: 1px solid var(--s-border); align-items: start; }
 .talk.has-video { grid-template-columns: 6fr 5fr; }
+.talk:not(.has-video) .talk-text { display: grid; grid-template-columns: 6fr 5fr; gap: 0 clamp(28px, 5vw, 80px); }
+.talk:not(.has-video) .talk-body { padding-top: 1.75rem; }
 .talk-when { font-family: var(--sign); font-weight: 500; color: var(--s-ink-soft); margin: 0 0 0.3rem; font-size: 1rem; }
 .talk h2.talk-title { font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 750; line-height: 1.1; margin: 0 0 0.7rem; padding: 0; border: 0; color: var(--s-ink); }
 .talk-blurb { font-size: 1.12rem; line-height: 1.52; max-width: 36em; margin: 0 0 0.8rem; }
@@ -486,7 +530,8 @@ body.quarto-dark .elution-fill { fill: color-mix(in srgb, var(--water-ink) 20%, 
 .video-play::after { content: ""; position: absolute; left: 39%; top: 35%; width: 28%; height: 30%; background: #FFFDF7; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .video:hover .video-play { transform: scale(1.12); }
 @media (max-width: 800px) {
-  .talk.has-video { grid-template-columns: 1fr; }
+  .talk.has-video, .talk:not(.has-video) .talk-text { grid-template-columns: 1fr; }
+  .talk:not(.has-video) .talk-body { padding-top: 0; }
   .lines-archive .line { grid-template-columns: 1fr; }
   .lines-archive .line-when, .lines-archive .line-cats, .lines-archive .line-blurb { grid-column: 1; grid-row: auto; }
   .elution { --lane: 0.5rem; }
@@ -523,7 +568,11 @@ body.quarto-dark .elution-fill { fill: color-mix(in srgb, var(--water-ink) 20%, 
 .nav-footer > div { flex: 1 1 auto !important; }
 .nav-footer .nav-footer-left { max-width: 38em; line-height: 1.45; text-align: left; }
 .nav-footer .nav-footer-left p { margin: 0; }
-.nav-footer .nav-footer-center { display: none; }
+/* A cabin in the clearing on the near ridge. Its place tracks the ridge drawing,
+   which is 1600px wide until the window is wider. */
+.nav-footer .nav-footer-center { position: absolute; left: calc(50% + max(3.1vw, 50px)); bottom: calc(100% + max(1.45vw, 23px)); width: 46px; height: 40px; min-height: 0; padding: 0; font-size: 0; pointer-events: none; }
+.nav-footer .nav-footer-center::before { content: ""; position: absolute; inset: 0; background: var(--shore); clip-path: polygon(0 45%, 24% 18%, 24% 4%, 34% 4%, 34% 10%, 43% 0, 57% 0, 100% 45%, 91% 45%, 91% 100%, 9% 100%, 9% 45%); }
+.nav-footer .nav-footer-center::after { content: ""; position: absolute; left: 55%; top: 54%; width: 9px; height: 9px; background: linear-gradient(var(--shore), var(--shore)) center / 1.5px 100% no-repeat, linear-gradient(var(--shore), var(--shore)) center / 100% 1.5px no-repeat, var(--shore-lamp); box-shadow: var(--shore-glow); }
 .nav-footer .nav-footer-right .footer-items { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; justify-content: flex-end; margin: 0; padding: 0; }
 .nav-footer .nav-footer-right .nav-link p { margin: 0; }
 .nav-footer .nav-footer-right .nav-link { padding: 0 !important; margin: 0; color: var(--shore-ink); font-weight: 600; }
@@ -559,6 +608,20 @@ body.atlas-page .nav-footer { margin-top: 5rem; }
 .rt-ring { fill: none; stroke: #2B7F8C; stroke-linejoin: round; opacity: 0.13; }
 .rt-lines { fill: none; stroke: #7E8A5E; stroke-width: 0.9; stroke-dasharray: 5 2.5 1 2.5; }
 .rt-way { fill: none; stroke: var(--signal); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 2.2; }
+.rt-walked { fill: none; stroke: #fff; stroke-width: 12; }
+.rt-walker { offset-path: path("M296.1,494.2C226.1,434.2 185.9,383.2 125.9,293.2C155.9,265.2 229.3,282.8 235.3,162.8"); offset-rotate: 0deg; offset-distance: 100%; }
+.canoe-leg { fill: none; stroke: #1B2E36; stroke-width: 2.6; stroke-linecap: round; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .route { view-timeline: --route block; }
+    .rt-walked { stroke-dasharray: 100; animation: rt-draw linear both; animation-timeline: --route; animation-range: cover 28% cover 66%; }
+    .rt-walker { animation: rt-walk linear both; animation-timeline: --route; animation-range: cover 28% cover 66%; }
+    .rt-step { animation: rt-bob linear both; animation-timeline: --route; animation-range: cover 28% cover 66%; }
+  }
+}
+@keyframes rt-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes rt-walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes rt-bob { 0%, 10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90%, 100% { transform: none; } 5%, 25%, 45%, 65%, 85% { transform: translateY(-2.5px) rotate(-5deg); } 15%, 35%, 55%, 75%, 95% { transform: translateY(-2.5px) rotate(5deg); } }
 .rt-stop { fill: var(--signal); stroke: #FFFDF7; stroke-width: 2.4; }
 .route-map text { font-family: var(--sign); font-weight: 720; font-size: 19px; fill: #16262E; paint-order: stroke; stroke: #EEF0D6; stroke-width: 4.5px; stroke-linejoin: round; }
 .route-map text.rt-water { font: italic 400 15px var(--read); letter-spacing: 0.16em; fill: var(--water-ink); stroke: none; }
@@ -654,16 +717,31 @@ main.content .footnotes { border-top: 1px solid var(--s-border); margin-top: 3re
 main.content .footnotes hr { display: none; }
 main.content hr { border: 0; border-top: 1px solid var(--s-border-ink); opacity: 0.35; margin: 2.4rem 0; }
 
-/* On this page: section names as contour lines that fill in as you read */
+/* On this page: a chromatogram run down the page (assets/site.js) */
 #TOC { font-family: var(--sign); padding-top: clamp(1.6rem, 5vh, 3.4rem); }
-#TOC #toc-title { font-size: 1.05rem; font-weight: 740; text-transform: none; letter-spacing: 0; color: var(--s-ink); margin: 0 0 0.5rem; }
+#TOC #toc-title { font-size: 1.05rem; font-weight: 740; text-transform: none; letter-spacing: 0; color: var(--s-ink); margin: 0 0 0.5rem; padding-left: 2.35rem; }
 #TOC ul { border: 0; padding-left: 0; }
-#TOC ul ul { padding-left: 0.9rem; }
-#TOC a.nav-link { border: 0; padding: 0.24rem 0 0.24rem 1.05rem; font-size: 0.98rem; line-height: 1.28; color: var(--s-ink-soft); position: relative; }
-#TOC a.nav-link::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 8.5px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 0.28; transition: opacity 0.2s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-#TOC a.nav-link:hover { color: var(--s-ink); }
+#TOC nav > ul, #TOC > ul { position: relative; margin-left: 0; padding-left: 2.35rem; }
+#TOC ul ul { padding-left: 0.8rem; }
+#TOC a.nav-link { border: 0; padding: 0.24rem 0; font-size: 0.98rem; line-height: 1.28; color: var(--s-ink-soft); }
+#TOC a.nav-link:hover { color: var(--s-ink); text-decoration: underline; text-underline-offset: 3px; }
 #TOC a.nav-link.active { color: var(--s-ink) !important; font-weight: 700; border: 0; }
-#TOC a.nav-link.active::before { background: var(--signal); opacity: 1; transform: scale(1.2); }
+.toc-trace { position: absolute; left: 0; top: 0; width: 34px; overflow: visible; pointer-events: none; }
+.toc-rest, .toc-read { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.toc-rest { stroke: var(--s-ink); opacity: 0.26; }
+.toc-read { stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; }
+.toc-dot { fill: var(--signal); stroke: var(--s-bg); stroke-width: 2; }
+
+/* ---------------------------------------------------- between the pages */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+#quarto-header { view-transition-name: header; }
+.atlas-trace, .elution > svg { view-transition-name: trace; }
+.nav-footer { view-transition-name: footer; }
+body:not(.wide-page):not(.atlas-page) #title-block-header h1.title { view-transition-name: post-title; }
+::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 
 @media print {
   #quarto-header, .nav-footer, .atlas, .elution, #TOC { display: none !important; }
