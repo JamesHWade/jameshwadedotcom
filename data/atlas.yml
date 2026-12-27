@@ -181,7 +181,7 @@
   island: home
   height: 0.40
   elevation: "156 LEDs"
-  wide: [0.182, 0.86]
+  wide: [0.182, 0.910]
   tall: [0.34, 0.945]
   blurb: "A geodesic lamp I built. The guide has print files and wiring, plus a digital twin you can light up before you solder anything."
   page: spaceship-earth/
@@ -193,7 +193,7 @@
   island: home
   height: 0.34
   elevation: "5 animals"
-  wide: [0.115, 0.775]
+  wide: [0.115, 0.825]
   tall: [0.14, 0.875]
   blurb: "One dog and four cats, last I counted. My wife is a veterinarian who brings home too many furry friends."
   page: about.html

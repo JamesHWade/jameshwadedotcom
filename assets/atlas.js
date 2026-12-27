@@ -66,12 +66,16 @@
   const toScreen = (x, y) => [(x - cam.x) * cam.z + W / 2, (y - cam.y) * cam.z + H / 2];
 
   /* ------------------------------------------------------------- layout */
+  // Choose by the window, not the map: the tall layout sets the map's own
+  // height, so measuring that would keep it tall forever. The limits match
+  // the height of .atlas in site.css.
+  const wantsTall = () => root.clientWidth < 860 || root.clientWidth / Math.min(1080, Math.max(700, innerHeight)) < 1.05;
   function layout() {
+    tall = wantsTall();
+    root.classList.toggle("is-tall", tall);
     const r = root.getBoundingClientRect();
     W = Math.round(r.width);
     H = Math.round(r.height);
-    tall = W < 860 || W / H < 1.05;
-    root.classList.toggle("is-tall", tall);
     const trace = $(".atlas-trace");
     const traceH = trace ? trace.getBoundingClientRect().height : 0;
     traceTop = H - traceH;
@@ -488,6 +492,8 @@
     if (Math.round(r.width) === W && Math.round(r.height) === H) return;
     layout(); placeLabels(); wake();
   }).observe(root);
+  // The tall map ignores the window's height, so watch for that change here.
+  addEventListener("resize", () => { if (wantsTall() !== tall) { layout(); placeLabels(); wake(); } });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { last = performance.now(); wake(); } }).observe(root);
   document.addEventListener("visibilitychange", () => { last = performance.now(); wake(); });
   new MutationObserver(() => { nightTo = isDark() ? 1 : 0; wake(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });

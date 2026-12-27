@@ -174,7 +174,7 @@ body.atlas-page #quarto-header .navbar { background: transparent !important; }
   transition: opacity 0.4s ease, transform 0.6s ease, visibility 0.4s;
 }
 .atlas-title h1 {
-  font-size: clamp(2.1rem, 3.7vw, 3.5rem);
+  font-size: clamp(2.1rem, min(3.7vw, 5.92svh), 3.5rem);
   font-weight: 780;
   line-height: 1.02;
   letter-spacing: -0.012em;
@@ -378,6 +378,16 @@ body.quarto-dark .atlas.no-ground { background-image: url(../images/atlas-night.
 .atlas.no-ground.is-tall::after { height: 3rem; }
 
 /* Portrait: title on open water, islands stacked beneath it */
+/* A short window: pull the intro up so it ends above the island below it. */
+@media (max-height: 810px) {
+  .atlas:not(.is-tall) .atlas-title { top: 84px; }
+  .atlas:not(.is-tall) .atlas-title h1 { margin-bottom: 0.75rem; }
+  .atlas:not(.is-tall) .atlas-title > p:not([class]) { font-size: 1.08rem; line-height: 1.42; margin-bottom: 0.9rem; }
+  /* Narrower as well as shorter, so the curve still spans its drag area. */
+  .atlas:not(.is-tall) .flow { width: 214px; }
+  .atlas:not(.is-tall) .flow-plot { height: 66px; }
+  .atlas:not(.is-tall) .flow-note { width: 268px; }
+}
 .atlas.is-tall { height: auto; min-height: 0; }
 .atlas.is-tall .atlas-title { position: relative; left: 0; top: 0; width: auto; max-width: 620px; padding: 92px var(--gutter) 0; }
 .atlas.is-tall .atlas-title h1 { font-size: clamp(2.2rem, 9.4vw, 3.4rem); }
@@ -418,7 +428,7 @@ body.quarto-dark .isle-head::before { background-image: url(../images/atlas-nigh
 .isle-agents { --x: 0.55; --y: 0.027; --w: 0.45; --h: 0.357; }
 .isle-shiny { --x: 0.2514; --y: 0.2864; --w: 0.3571; --h: 0.3214; }
 .isle-chem { --x: 0.6; --y: 0.3729; --w: 0.3429; --h: 0.2071; }
-.isle-home { --x: 0.04; --y: 0.425; --w: 0.2214; --h: 0.1714; }
+.isle-home { --x: 0.04; --y: 0.4535; --w: 0.2214; --h: 0.1714; }
 .isle-head h3 { font-size: 1.35rem; font-weight: 740; line-height: 1.15; color: var(--isle); margin: 0.4rem 0 0.35rem; }
 .isle-head p { font-size: 1.02rem; line-height: 1.42; color: var(--s-ink-soft); margin: 0; max-width: 22em; }
 .isle-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--isle); }
