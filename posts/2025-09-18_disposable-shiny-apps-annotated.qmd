@@ -21,7 +21,7 @@ categories:
 
 I gave this talk at posit::conf(2025) in Atlanta on September 18, 2025. The argument: with AI-assisted coding, the barrier to building a Shiny app for a meeting is now low enough that you should be choosing apps over slides more often — and then deleting them when you're done.
 
-There's [a prose write-up of the same ideas](../2025-11-03_disposable-shiny-apps.qmd) if you prefer that format. This post is the annotated slides version: what each section was trying to do, notes on the talk itself, and things I'd do differently. Inspired by [Simon Willison's annotated presentations format](https://simonwillison.net/2023/Aug/6/annotated-presentations/). The slides and demo code are [on GitHub](https://github.com/JamesHWade/posit-conf-2025).
+There's [a prose write-up of the same ideas](2025-11-03_disposable-shiny-apps.qmd) if you prefer that format. This post is the annotated slides version: what each section was trying to do, notes on the talk itself, and things I'd do differently. Inspired by [Simon Willison's annotated presentations format](https://simonwillison.net/2023/Aug/6/annotated-presentations/). The slides and demo code are [on GitHub](https://github.com/JamesHWade/posit-conf-2025).
 
 Credit to Barrett Schloerke, whose [talk on single-file Shiny apps](https://youtu.be/RcwvG7dtMqU?si=JuptknKHyHuRjR3a) planted the seed for this one.
 

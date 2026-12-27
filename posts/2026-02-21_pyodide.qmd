@@ -20,7 +20,7 @@ categories:
   - WebAssembly
 ---
 
-Pyodide compiles CPython to WebAssembly. Like [webR for R](../2023-08-13_webr.qmd), it runs Python entirely in your browser: no server, no virtual environment, nothing to install.
+Pyodide compiles CPython to WebAssembly. Like [webR for R](2023-08-13_webr.qmd), it runs Python entirely in your browser: no server, no virtual environment, nothing to install.
 
 NumPy, pandas, matplotlib, and scipy are pre-installed. Other packages can be installed with `micropip`. Variables defined in one cell are available in the next.
 
@@ -129,7 +129,7 @@ plt.show()
 
 ## The central limit theorem in Python
 
-The same CLT demo from the [R post](../2023-08-13_webr.qmd): exponential population, sample means converging to normal as `n_obs` grows. Change the value and re-run:
+The same CLT demo from the [R post](2023-08-13_webr.qmd): exponential population, sample means converging to normal as `n_obs` grows. Change the value and re-run:
 
 ```{pyodide-python}
 from scipy import stats
