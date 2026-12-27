@@ -19,14 +19,14 @@ $secondary: $copper;
 $light: $paper;
 $dark: $ink-slate;
 
-$font-family-sans-serif: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+$font-family-sans-serif: 'National Park', 'Avenir Next', system-ui, sans-serif;
 $font-family-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
 $font-family-monospace: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 $font-family-base: $font-family-serif;
-$headings-font-family: $font-family-serif;
+$headings-font-family: 'National Park', 'Avenir Next', system-ui, sans-serif;
 
-$font-size-base: 1.05rem;
-$line-height-base: 1.78;
+$font-size-base: 1.09rem;
+$line-height-base: 1.68;
 $headings-font-weight: 700;
 $headings-line-height: 1.2;
 $headings-color: $ink-slate;
@@ -49,7 +49,7 @@ $navbar-fg: $ink-slate;
 $navbar-hl: $copper;
 $navbar-padding-y: 0.7rem;
 
-$code-color: $copper;
+$code-color: $ink-slate;
 $code-block-bg: $parchment-tint;
 
 /*-- scss:rules --*/
@@ -94,4 +94,20 @@ body.quarto-light {
 ::selection {
   background: rgba($ochre, 0.24);
   color: $ink-slate;
+}
+
+:root,
+body.quarto-light {
+  // Lake and shore: the homepage map, page headers, and footer
+  --water: #CBE1E3;
+  --ridge: #A6C9C7;
+  --water-ink: #2B6E7C;
+  --halo: rgba(251, 248, 238, 0.92);
+  --shore: #15382F;
+  --shore-far: #3C7562;
+  --shore-lamp: #F3D98B;
+  --shore-glow: none;
+  --shore-ink: #F3EEDC;
+  --shore-soft: #B9CDBF;
+  --signal: #C9462E;
 }

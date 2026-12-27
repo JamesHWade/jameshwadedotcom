@@ -67,3 +67,6 @@ rsconnect/
 /.luarc.json
 
 **/*.quarto_ipynb
+
+# Python bytecode
+__pycache__/

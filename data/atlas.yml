@@ -1,0 +1,199 @@
+# One entry per place on the homepage map.
+#
+# commits   sets the peak's height. Refresh with scripts/update-elevations.sh.
+# height    stands in for commits where there is no repository to count.
+# wide/tall summit position as [x, y] fractions of the map, for landscape and
+#           portrait screens.
+- id: deputy
+  title: deputy
+  island: agents
+  commits: 805
+  wide: [0.785, 0.225]
+  tall: [0.6, 0.06]
+  blurb: "Agents you can leave running. Every tool call is checked against a permission policy, and the run stops at the limits you set."
+  code: |-
+    agent <- Agent$new(
+      chat = ellmer::chat_openai(),
+      tools = tools_preset("minimal"),
+      permissions = permissions_readonly(),
+      usage_limits = UsageLimits(
+        max_tool_calls = 8
+      )
+    )
+  docs: https://jameshwade.github.io/deputy/
+  repo: https://github.com/JamesHWade/deputy
+
+- id: dsprrr
+  title: dsprrr
+  island: agents
+  commits: 709
+  wide: [0.672, 0.295]
+  tall: [0.25, 0.115]
+  blurb: "DSPy for R. Declare a task's inputs and typed outputs, score it on labeled data, and let an optimizer write the prompt."
+  code: |-
+    sig <- signature(
+      "ticket -> urgency: enum('low', 'high')"
+    )
+    fit <- compile(module(sig), optimizer, trainset)
+  docs: https://jameshwade.github.io/dsprrr/
+  repo: https://github.com/JamesHWade/dsprrr
+
+- id: tempest
+  title: tempest
+  island: agents
+  commits: 491
+  wide: [0.885, 0.325]
+  tall: [0.82, 0.165]
+  blurb: "Research agents that question a topic from several perspectives, then check each claim against the exact quote it came from."
+  code: |-
+    library(tempest)
+
+    # no API key needed
+    tempest_app(demo = TRUE)
+  docs: https://jameshwade.github.io/tempest/
+  repo: https://github.com/JamesHWade/tempest
+
+- id: graft
+  title: graft
+  island: agents
+  commits: 373
+  wide: [0.752, 0.40]
+  tall: [0.45, 0.225]
+  blurb: "Project memory for R apps and agents. A finding is only recalled after a person has reviewed it and said yes."
+  code: |-
+    store <- graft_store("project-memory", create = TRUE)
+    ref <- graft_save(store, "Use a 30-day window.")
+  docs: https://jameshwade.github.io/graft/
+  repo: https://github.com/JamesHWade/graft
+
+- id: scans
+  title: scans
+  island: agents
+  commits: 239
+  wide: [0.843, 0.465]
+  tall: [0.7, 0.285]
+  blurb: "Reads the record of a finished agent run and points to the failed tools and repeated requests. It never calls a model."
+  code: |-
+    bundle <- as_trajectory(chat)
+    scan_trajectories(bundle)
+    scans_app(bundle)
+  docs: https://jameshwade.github.io/scans/
+  repo: https://github.com/JamesHWade/scans
+
+- id: gpttools
+  title: gpttools
+  island: shiny
+  commits: 448
+  wide: [0.440, 0.60]
+  tall: [0.36, 0.485]
+  blurb: "Extends gptstudio, the RStudio add-in for language models, for people who write packages. I started it in 2022."
+  code: |-
+    pak::pak("JamesHWade/gpttools")
+  docs: https://jameshwade.github.io/gpttools/
+  repo: https://github.com/JamesHWade/gpttools
+
+- id: rill
+  title: rill
+  island: shiny
+  commits: 435
+  wide: [0.418, 0.83]
+  tall: [0.27, 0.665]
+  blurb: "My feed reader, built with Shiny. It follows blogs, podcasts, and YouTube, and can answer questions about the story you have open."
+  code: |-
+    pak::pak("JamesHWade/rill")
+    shiny::runApp(rill::rill_app())
+  repo: https://github.com/JamesHWade/rill
+
+- id: shinymcp
+  title: shinymcp
+  island: shiny
+  commits: 207
+  wide: [0.496, 0.725]
+  tall: [0.5, 0.585]
+  blurb: "Write a tool in R and give it a Shiny page. The page opens inside the conversation in Claude, ChatGPT, or VS Code."
+  code: |-
+    app <- mcp_app(
+      ui = fluidPage(plotOutput("histogram")),
+      tools = list(faithful_histogram),
+      name = "faithful"
+    )
+  docs: https://jameshwade.github.io/shinymcp/
+  repo: https://github.com/JamesHWade/shinymcp
+  post: posts/2026-02-21_shinymcp.html
+
+- id: suppose
+  title: suppose
+  island: shiny
+  commits: 201
+  wide: [0.352, 0.715]
+  tall: [0.14, 0.56]
+  blurb: "Write down what you believe, then look at what follows from it. An R package and a chat workbench that runs on your machine."
+  code: |-
+    belief <- claim(
+      "A longer cure may make this coating more durable.",
+      author = "Researcher"
+    )
+  repo: https://github.com/JamesHWade/suppose
+
+- id: measure
+  title: measure
+  island: chem
+  commits: 621
+  wide: [0.690, 0.755]
+  tall: [0.66, 0.785]
+  blurb: "Brings spectra and chromatograms into tidymodels, so preprocessing becomes a recipe step you can tune and resample."
+  code: |-
+    recipe(water ~ ., data = meats_long) |>
+      step_measure_input_long(
+        transmittance, location = vars(channel)
+      ) |>
+      step_measure_snv() |>
+      step_measure_output_wide(prefix = "nir_")
+  docs: https://jameshwade.github.io/measure/dev
+  repo: https://github.com/JamesHWade/measure
+
+- id: measure-sec
+  title: measure.sec
+  island: chem
+  commits: 229
+  wide: [0.795, 0.715]
+  tall: [0.87, 0.725]
+  blurb: "Size-exclusion chromatography for measure: detector delays, calibration, and molecular weight."
+  code: |-
+    pak::pak(c("JamesHWade/measure",
+               "JamesHWade/measure.sec"))
+  docs: https://jameshwade.github.io/measure.sec/
+  repo: https://github.com/JamesHWade/measure.sec
+
+- id: van-deemter-lab
+  title: van-deemter-lab
+  island: chem
+  commits: 9
+  wide: [0.872, 0.81]
+  tall: [0.84, 0.9]
+  blurb: "A teaching app, in Shiny for Python, that shows how flow rate changes a separation. The flow control on this map runs on its default column."
+  code: |-
+    shiny run --reload app.py
+  repo: https://github.com/JamesHWade/van-deemter-lab
+
+- id: spaceship-earth
+  title: Spaceship Earth
+  island: home
+  height: 0.40
+  elevation: "156 LEDs"
+  wide: [0.182, 0.910]
+  tall: [0.34, 0.945]
+  blurb: "A geodesic lamp I built. The guide has print files and wiring, plus a digital twin you can light up before you solder anything."
+  page: spaceship-earth/
+  extra: spaceship-earth/twin.html
+  extra_label: Digital twin
+
+- id: menagerie
+  title: The menagerie
+  island: home
+  height: 0.34
+  elevation: "5 animals"
+  wide: [0.115, 0.825]
+  tall: [0.14, 0.875]
+  blurb: "One dog and four cats, last I counted. My wife is a veterinarian who brings home too many furry friends."
+  page: about.html

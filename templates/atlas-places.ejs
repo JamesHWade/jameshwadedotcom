@@ -1,0 +1,29 @@
+```{=html}
+<%
+const isles = { agents: "Agents and evaluation", shiny: "Shiny and interfaces", chem: "Analytical chemistry", home: "Mid-Michigan" };
+%>
+<ul class="places">
+<% for (const p of items) {
+     const elev = p.elevation || (p.commits + " commits"); %>
+  <li class="place" data-id="<%= p.id %>" data-island="<%= p.island %>" data-height="<%= p.height ?? "" %>" data-commits="<%= p.commits ?? "" %>" data-wide="<%= p.wide.join() %>" data-tall="<%= p.tall.join() %>">
+    <button type="button" class="place-name" aria-label="<%- p.title %>, <%- elev %>. Show details.">
+      <span class="place-mark" aria-hidden="true"></span><span class="place-text"><%- p.title %><small><%= p.commits ?? p.elevation %></small></span>
+    </button>
+    <template>
+      <p class="sheet-where"><%= isles[p.island] %></p>
+      <h2 class="sheet-title" tabindex="-1"><%- p.title %></h2>
+      <p class="sheet-elev"><%- elev %></p>
+      <p class="sheet-blurb"><%- p.blurb %></p>
+      <% if (p.code) { %><div class="sheet-code"><pre><code><%- p.code %></code></pre><button type="button" class="copy">Copy</button></div><% } %>
+      <p class="sheet-links">
+        <% if (p.page) { %><a href="<%= p.page %>"><%= p.id === "menagerie" ? "About me" : "Build guide" %></a><% } %>
+        <% if (p.extra) { %><a href="<%= p.extra %>"><%- p.extra_label %></a><% } %>
+        <% if (p.docs) { %><a href="<%= p.docs %>">Documentation</a><% } %>
+        <% if (p.post) { %><a href="<%= p.post %>">Read the post</a><% } %>
+        <% if (p.repo) { %><a href="<%= p.repo %>">GitHub</a><% } %>
+      </p>
+    </template>
+  </li>
+<% } %>
+</ul>
+```

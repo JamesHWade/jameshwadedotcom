@@ -1,0 +1,51 @@
+```{=html}
+<%
+// The page header is a chromatogram of the archive: publication date runs
+// along the x axis and each post is a tailed peak, as tall as the post is long.
+const posts = items.map((d) => ({
+  id: String(d.path).split("/").pop().replace(/\.html$/, ""),
+  title: d.title,
+  path: d.path,
+  t: Date.parse(d.date),
+  words: parseInt(String(d["word-count"]).replace(/[^0-9]/g, ""), 10) || 0
+})).filter((d) => !isNaN(d.t)).sort((a, b) => a.t - b.t);
+const y0 = new Date(posts[0].t).getUTCFullYear();
+const y1 = new Date(posts[posts.length - 1].t).getUTCFullYear() + 1;
+const T0 = Date.UTC(y0, 0, 1), T1 = Date.UTC(y1, 0, 1);
+const most = Math.max(...posts.map((d) => d.words));
+for (const d of posts) { d.x = (d.t - T0) / (T1 - T0) * 1000; d.a = d.words / most; }
+// Posts from the same few days would elute as one peak. Nudge them just far
+// enough apart to see, hover, and click each one.
+for (let k = 0; k < 40; k++) for (let i = 1; i < posts.length; i++) { const gap = posts[i].x - posts[i - 1].x; if (gap < 11) { const n = (11 - gap) / 2 + 0.01; posts[i - 1].x -= n; posts[i].x += n; } }
+for (const d of posts) d.x = Math.max(12, Math.min(988, d.x));
+const signal = (x) => posts.reduce((s, d) => { const u = x - d.x, sg = u > 0 ? 5.2 : 3.2; return s + d.a * Math.exp(-0.5 * u * u / (sg * sg)); }, 0);
+const top = Math.max(...posts.map((d) => signal(d.x)));
+const S = 150 / top, base = 170;
+let trace = "";
+for (let x = 0; x <= 1000; x += 1) trace += (x ? "L" : "M") + x + " " + (base - signal(x) * S).toFixed(1);
+const years = []; for (let y = y0; y < y1; y++) years.push(y);
+%>
+<nav class="elution" aria-label="Posts by date">
+  <svg viewBox="0 0 1000 172" preserveAspectRatio="none" aria-hidden="true">
+    <path class="elution-fill" d="<%= trace %>L1000 172L0 172Z"/>
+    <path class="elution-line" d="<%= trace %>"/>
+  </svg>
+  <% for (const d of posts) { %><a class="elution-peak<%= d.x > 800 ? " is-late" : d.x < 200 ? " is-early" : "" %>" href="<%- d.path %>" data-post="<%- d.id %>" style="left:<%= (d.x / 10).toFixed(2) %>%;--h:<%= ((signal(d.x) * S + 2) / 172).toFixed(3) %>"><span><%- d.title %></span></a><% } %>
+  <% for (const y of years) { %><i class="elution-year" style="left:<%= ((Date.UTC(y, 0, 1) - T0) / (T1 - T0) * 100).toFixed(2) %>%"><%= y %></i><% } %>
+</nav>
+
+<ul class="lines lines-archive list">
+<% for (const item of items) { const id = String(item.path).split("/").pop().replace(/\.html$/, ""); %>
+  <li class="line" data-post="<%- id %>" <%= metadataAttrs(item) %>>
+    <p class="line-when listing-date"><%- item.date %></p>
+    <a class="line-title listing-title" href="<%- item.path %>"><%- item.title %></a>
+    <% if (item.description) { %><div class="line-blurb listing-description">
+```
+<%= item.description %>
+```{=html}
+    </div><% } %>
+    <% if (item.categories) { %><p class="line-cats listing-categories"><%- item.categories.join(", ") %></p><% } %>
+  </li>
+<% } %>
+</ul>
+```

@@ -1,0 +1,49 @@
+- title: "AI Agents Deserve R"
+  venue: "posit::conf(2026)"
+  when: "September 2026"
+  blurb: "Typed data frames, ellmer, deputy, dsprrr, and reproducible notebooks make R a practical environment for agentic workflows, tool calling, and evaluation."
+  slides: https://jameshwade.github.io/posit-conf-2026/
+  repo: https://github.com/JamesHWade/posit-conf-2026
+
+- title: "Disposable Shiny Apps"
+  venue: "posit::conf(2025)"
+  when: "September 18, 2025"
+  blurb: "Build more Shiny apps. Then throw them away. This talk makes the case for deliberately temporary apps: swap static slides for interactive conversations, build in hours instead of weeks, and use AI assistants to keep momentum high."
+  slides: https://github.com/JamesHWade/posit-conf-2025
+  notes: posts/2025-09-18_disposable-shiny-apps-annotated.html
+  video: smnrmTtoiOM
+  still: images/talks/disposable-shiny-apps.jpg
+
+- title: "Integrating AI Assistants into Shiny Apps"
+  venue: "R/Pharma 2024"
+  when: "October 29, 2024"
+  blurb: "Practical patterns for embedding AI assistants into Shiny applications using ellmer, shinychat, and sidebots: how to streamline development and give users a natural language interface to your app's functionality."
+  slides: https://jameshwade.github.io/r-pharma-talk/
+
+- title: "Posit Academy in the Age of Generative AI: Lessons from the Frontlines"
+  venue: "posit::conf(2024)"
+  when: "August 2024"
+  blurb: "How did Posit Academy learners respond to generative AI tools entering their workflow? More than half rated AI code assistants 2 stars or less. This talk explores threshold concepts for learning with AI coding tools and what that means for how we teach data science."
+  slides: https://jameshwade.github.io/posit-conf-2024/
+  video: 7tcnho6PHOc
+  still: images/talks/posit-academy.jpg
+
+- title: "Building a Chatbot with OpenAI, Shiny & R"
+  venue: "Tunis R User Group & R-Ladies Rome"
+  when: "February 17, 2024"
+  blurb: "A walkthrough of building a chatbot using OpenAI's API, Shiny, and R, from API integration to a deployable Shiny app."
+  video: "-surae1djIU"
+  still: images/talks/chatbot.jpg
+
+- title: "Large Language Models in RStudio"
+  venue: "posit::conf(2023)"
+  when: "September 2023"
+  blurb: "An introduction to integrating LLMs into the R and RStudio ecosystem, covering the tools and patterns that became the foundation for gptstudio and the wave of AI tooling that followed."
+
+- title: "Enabling Citizen Data Scientists with RStudio Academy"
+  venue: "RStudio Community Meetup"
+  when: "June 21, 2022"
+  blurb: "In chemistry and materials science research, data is messy, unstructured, and scattered. Solving this problem requires researchers to deeply embed within data generation and analysis workflows. I share lessons learned through teaching, community building, and collaboration with a focus on RStudio Academy."
+  slides: https://github.com/JamesHWade/talks/raw/main/2022-06_RStudio-Meetup_RStudio-Academy/20220621_RStudio-Meetup_RStudio-Academy.pdf
+  video: lCrd3BMVVqQ
+  still: images/talks/citizen-data-scientists.jpg

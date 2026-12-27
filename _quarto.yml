@@ -28,8 +28,6 @@ website:
     title: "James H. Wade"
     search: true
     right:
-      - href: index.qmd
-        text: Home
       - href: writing.qmd
         text: Writing
       - href: talks.qmd
@@ -38,29 +36,25 @@ website:
         text: About
       - href: /resume/
         text: Resume
-      - icon: github
-        href: https://github.com/jameshwade
-        aria-label: GitHub
-      - icon: bluesky
-        href: https://bsky.app/profile/jameshwade.bsky.social
-        aria-label: Bluesky
-      - icon: youtube
-        href: https://youtube.com/@james-h-wade
-        aria-label: YouTube
-      - icon: rss
-        href: index.xml
-        aria-label: RSS feed
   page-footer:
-    left: "© 2023–2026 James H. Wade. Made in Mid-Michigan with Quarto. Text and images [CC-BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), code [MIT](https://choosealicense.com/licenses/mit/)."
+    left: |
+      © 2023–2026 James H. Wade. Made in mid-Michigan with [Quarto](https://quarto.org).
+      Text and images are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); code is [MIT](https://choosealicense.com/licenses/mit/).
     right:
-      - text: "llms.txt"
-        href: /llms.txt
-      - text: "RSS"
-        href: index.xml
+      - text: "GitHub"
+        href: https://github.com/jameshwade
+      - text: "Bluesky"
+        href: https://bsky.app/profile/jameshwade.bsky.social
+      - text: "YouTube"
+        href: https://youtube.com/@james-h-wade
       - text: "LinkedIn"
         href: https://linkedin.com/in/james-h-wade
       - text: "X"
         href: https://x.com/jameshwade
+      - text: "RSS"
+        href: index.xml
+      - text: "llms.txt"
+        href: /llms.txt
 
 format:
   html:
@@ -71,7 +65,7 @@ format:
       dark:
         - brand
         - custom-dark.scss
-    css: assets/atlas.css
+    css: assets/site.css
     respect-user-color-scheme: true
     highlight-style:
       light: atom-one-light
@@ -82,7 +76,8 @@ format:
           <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
           <link rel="preconnect" href="https://fonts.googleapis.com">
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+          <link href="https://fonts.googleapis.com/css2?family=National+Park:wght@400..800&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+          <script src="/assets/site.js" defer blocking="render"></script>
 
 execute:
   freeze: auto

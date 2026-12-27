@@ -10,12 +10,12 @@ All assets in this folder share the **Hex-Compass** geometry (pointy-top benzene
 | `hex-compass-medium-{light,dark}` | Tier 2 (`_brand.yml` `logo.medium`): RevealJS slides, Typst PDFs, print seals | `.svg`, `.png` |
 | `hex-compass-crest-{light,dark}` | Tier 3 (`_brand.yml` `logo.large`): About crest, GitHub profile, hex stickers | `.svg`, `.png` |
 | `hex-compass-lockup-{light,dark}` | Horizontal wordmark lockup (`James H. Wade · CHEMISTRY · CODE · AI TOOLS`) | `.svg` |
-| `og-card-source.svg` | Source artwork for `images/og-card.png` (`1200×630` Open Graph / Bluesky share card) | `.svg` → `../og-card.png` |
+| `og-card-source.svg` | Earlier share card, kept for reference. `images/og-card.png` is now photographed from the homepage map by `scripts/capture-map.py` | `.svg` |
+| `pines-near.svg`, `pines-far.svg` | Tree line above the footer, used as CSS masks | `.svg` |
 | `../favicon.svg`, `../favicon.ico`, `../apple-touch-icon.png` | Adaptive dark/light browser favicon + iOS touch icon | `.svg`, `.ico`, `.png` |
 
 ## Re-rasterizing after SVG edits
 
 ```bash
-rsvg-convert -w 1200 -h 630 images/brand/og-card-source.svg -o images/og-card.png
 rsvg-convert -w 600 images/brand/hex-compass-crest-light.svg -o images/brand/hex-compass-crest-light.png
 ```
