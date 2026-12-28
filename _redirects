@@ -1,3 +1,5 @@
 # /quilt is a separate Netlify site. The address in the browser stays jameshwade.com/quilt.
 /quilt    https://quilt-7k2m9x.netlify.app/quilt/        200
 /quilt/*  https://quilt-7k2m9x.netlify.app/quilt/:splat  200
+
+/notes    https://notes.jameshwade.com/                  302
