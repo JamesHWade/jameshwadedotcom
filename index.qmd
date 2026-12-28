@@ -43,7 +43,7 @@ include-after-body:
 ```{=html}
   <div class="atlas-title">
     <h1>I’m a chemist who builds software for other scientists.</h1>
-    <p>This is my open-source work, drawn as a two-dimensional chromatogram. Every peak is a project, as tall as its commit count. Pick one.</p>
+    <p>This is my open-source work, drawn as a two-dimensional chromatogram. Every peak is a project, sized by its commits over the past year. Pick one.</p>
     <div class="flow">
       <div class="flow-head"><label for="flow">Flow rate</label><output id="flow-out" for="flow">1.0 mm/s</output></div>
       <div class="flow-plot">
@@ -73,7 +73,7 @@ I'm a research scientist and analytical chemist at a large chemicals R&D organiz
 
 ```{=html}
 <dl class="legend" aria-label="How to read the map">
-  <div><dt><svg viewBox="0 0 44 28" aria-hidden="true"><path class="lg-ink" d="M22 6l8 14H14z"/></svg></dt><dd>A project. The number is its commit count.</dd></div>
+  <div><dt><svg viewBox="0 0 44 28" aria-hidden="true"><path class="lg-ink" d="M22 6l8 14H14z"/></svg></dt><dd>A project. The number is its commits in the past year.</dd></div>
   <div><dt><svg viewBox="0 0 44 28" aria-hidden="true"><path class="lg-line" d="M1 23h10c5 0 6-16 11-16s7 16 12 16h9"/></svg></dt><dd>The dotted line across the map, seen from the side.</dd></div>
   <div><dt><svg viewBox="0 0 44 28" aria-hidden="true"><path class="lg-ridge" d="M1 24c6 0 7-9 11-9s4 3 7 3 5-13 9-13 7 19 15 19z"/></svg></dt><dd>Every row at once. In one dimension, the peaks overlap.</dd></div>
   <div><dt><svg viewBox="-30 -26 60 34" aria-hidden="true"><path class="canoe-oar" d="M1-15 9 6"/><path class="canoe-coat" d="M-8-1q-1-10 5-11 5 .5 5 11z"/><circle class="canoe-who" cx="-2.500" cy="-15" r="3.700"/><path class="canoe-hat" d="M-8-16h11l-2-1.200q-.5-3.800-3.500-3.800t-3.500 3.800z"/><path class="canoe-hull" d="M-25-7q2 8 7 12h36q5-4 7-12-3 5.500-10 6h-30q-7-.5-10-6z"/></svg></dt><dd>Me. Pick a spot on the water and I'll paddle over.</dd></div>
