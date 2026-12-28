@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Refresh the commit counts that set peak heights on the homepage map.
+# Refresh the trailing 12-month commit counts that set peak heights on the homepage map.
 # Usage: scripts/update-elevations.sh   (needs the GitHub CLI, signed in)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 file=data/atlas.yml
+since=$(date -u -v-1y +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -d '1 year ago' +%Y-%m-%dT%H:%M:%SZ)
 line=""
 number=0
 
@@ -18,16 +19,16 @@ while IFS= read -r text; do
     "  repo: https://github.com/"*)
       [ -n "$line" ] || continue
       repo=${text#*github.com/}
-      new=$(gh api graphql -F owner="${repo%%/*}" -F name="${repo##*/}" \
+      new=$(gh api graphql -F owner="${repo%%/*}" -F name="${repo##*/}" -F since="$since" \
         --jq .data.repository.defaultBranchRef.target.history.totalCount \
-        -f query='query($owner: String!, $name: String!) {
+        -f query='query($owner: String!, $name: String!, $since: GitTimestamp!) {
           repository(owner: $owner, name: $name) {
-            defaultBranchRef { target { ... on Commit { history { totalCount } } } }
+            defaultBranchRef { target { ... on Commit { history(since: $since) { totalCount } } } }
           }
         }')
       [[ "$new" =~ ^[0-9]+$ ]] || { echo "No commit count for $repo" >&2; exit 1; }
       perl -pi -e "s/\\d+/$new/ if \$. == $line" "$file"
-      printf '%-32s %s -> %s\n' "$repo" "$old" "$new"
+      printf '%-32s %s -> %s (since %s)\n' "$repo" "$old" "$new" "${since%%T*}"
       line=""
       ;;
   esac

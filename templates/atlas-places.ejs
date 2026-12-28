@@ -4,7 +4,7 @@ const isles = { agents: "Agents and evaluation", shiny: "Shiny and interfaces", 
 %>
 <ul class="places">
 <% for (const p of items) {
-     const elev = p.elevation || (p.commits + " commits"); %>
+     const elev = p.elevation || (p.commits + " commits in the past year"); %>
   <li class="place" data-id="<%= p.id %>" data-island="<%= p.island %>" data-height="<%= p.height ?? "" %>" data-commits="<%= p.commits ?? "" %>" data-wide="<%= p.wide.join() %>" data-tall="<%= p.tall.join() %>">
     <button type="button" class="place-name" aria-label="<%- p.title %>, <%- elev %>. Show details.">
       <span class="place-mark" aria-hidden="true"></span><span class="place-text"><%- p.title %><small><%= p.commits ?? p.elevation %></small></span>

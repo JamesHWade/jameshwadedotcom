@@ -426,8 +426,8 @@ body.quarto-dark .atlas.no-ground { background-image: url(../images/atlas-night.
 .isle-head::before { content: ""; display: block; width: calc(var(--map) * var(--w)); height: calc(var(--map) * var(--h)); margin-left: -0.9rem; background: url(../images/atlas-day.webp) calc(var(--map) * var(--x) * -1) calc(var(--map) * var(--y) * -1) / var(--map) auto no-repeat; -webkit-mask: radial-gradient(closest-side, #000 80%, transparent); mask: radial-gradient(closest-side, #000 80%, transparent); }
 body.quarto-dark .isle-head::before { background-image: url(../images/atlas-night.webp); }
 .isle-agents { --x: 0.55; --y: 0.027; --w: 0.45; --h: 0.357; }
-.isle-shiny { --x: 0.2514; --y: 0.2864; --w: 0.3571; --h: 0.3214; }
-.isle-chem { --x: 0.6; --y: 0.3729; --w: 0.3429; --h: 0.2071; }
+.isle-shiny { --x: 0.2514; --y: 0.2864; --w: 0.3571; --h: 0.338; }
+.isle-chem { --x: 0.59; --y: 0.368; --w: 0.365; --h: 0.225; }
 .isle-home { --x: 0.04; --y: 0.4535; --w: 0.2214; --h: 0.1714; }
 .isle-head h3 { font-size: 1.35rem; font-weight: 740; line-height: 1.15; color: var(--isle); margin: 0.4rem 0 0.35rem; }
 .isle-head p { font-size: 1.02rem; line-height: 1.42; color: var(--s-ink-soft); margin: 0; max-width: 22em; }

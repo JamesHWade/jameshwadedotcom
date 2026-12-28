@@ -1,13 +1,14 @@
 # One entry per place on the homepage map.
 #
-# commits   sets the peak's height. Refresh with scripts/update-elevations.sh.
+# commits   commits in the past 12 months; sets the peak's height. Refresh with
+#           scripts/update-elevations.sh.
 # height    stands in for commits where there is no repository to count.
 # wide/tall summit position as [x, y] fractions of the map, for landscape and
 #           portrait screens.
 - id: deputy
   title: deputy
   island: agents
-  commits: 805
+  commits: 810
   wide: [0.785, 0.225]
   tall: [0.6, 0.06]
   blurb: "Agents you can leave running. Every tool call is checked against a permission policy, and the run stops at the limits you set."
@@ -26,7 +27,7 @@
 - id: dsprrr
   title: dsprrr
   island: agents
-  commits: 709
+  commits: 715
   wide: [0.672, 0.295]
   tall: [0.25, 0.115]
   blurb: "DSPy for R. Declare a task's inputs and typed outputs, score it on labeled data, and let an optimizer write the prompt."
@@ -41,7 +42,7 @@
 - id: tempest
   title: tempest
   island: agents
-  commits: 491
+  commits: 489
   wide: [0.885, 0.325]
   tall: [0.82, 0.165]
   blurb: "Research agents that question a topic from several perspectives, then check each claim against the exact quote it came from."
@@ -80,24 +81,12 @@
   docs: https://jameshwade.github.io/scans/
   repo: https://github.com/JamesHWade/scans
 
-- id: gpttools
-  title: gpttools
-  island: shiny
-  commits: 448
-  wide: [0.440, 0.60]
-  tall: [0.36, 0.485]
-  blurb: "Extends gptstudio, the RStudio add-in for language models, for people who write packages. I started it in 2022."
-  code: |-
-    pak::pak("JamesHWade/gpttools")
-  docs: https://jameshwade.github.io/gpttools/
-  repo: https://github.com/JamesHWade/gpttools
-
 - id: rill
   title: rill
   island: shiny
-  commits: 435
-  wide: [0.418, 0.83]
-  tall: [0.27, 0.665]
+  commits: 565
+  wide: [0.438, 0.605]
+  tall: [0.36, 0.455]
   blurb: "My feed reader, built with Shiny. It follows blogs, podcasts, and YouTube, and can answer questions about the story you have open."
   code: |-
     pak::pak("JamesHWade/rill")
@@ -108,8 +97,8 @@
   title: shinymcp
   island: shiny
   commits: 207
-  wide: [0.496, 0.725]
-  tall: [0.5, 0.585]
+  wide: [0.506, 0.720]
+  tall: [0.50, 0.540]
   blurb: "Write a tool in R and give it a Shiny page. The page opens inside the conversation in Claude, ChatGPT, or VS Code."
   code: |-
     app <- mcp_app(
@@ -125,8 +114,8 @@
   title: suppose
   island: shiny
   commits: 201
-  wide: [0.352, 0.715]
-  tall: [0.14, 0.56]
+  wide: [0.348, 0.720]
+  tall: [0.14, 0.535]
   blurb: "Write down what you believe, then look at what follows from it. An R package and a chat workbench that runs on your machine."
   code: |-
     belief <- claim(
@@ -135,12 +124,36 @@
     )
   repo: https://github.com/JamesHWade/suppose
 
+- id: meridian
+  title: meridian
+  island: shiny
+  commits: 74
+  wide: [0.398, 0.822]
+  tall: [0.23, 0.620]
+  blurb: "A local-first strategy game for managing a portfolio of projects. Each repository becomes a city, and completed work grows the map."
+  code: |-
+    python3 server.py --open --watch
+  repo: https://github.com/JamesHWade/meridian
+
+- id: gptstudio
+  title: gptstudio
+  island: shiny
+  commits: 21
+  wide: [0.486, 0.862]
+  tall: [0.38, 0.680]
+  blurb: "An AI chat app for R, built on ellmer and shinychat. Runs in RStudio, Positron, or as a hosted Shiny app for a team or class."
+  code: |-
+    install.packages("gptstudio")
+    gptstudio::gptstudio_chat()
+  docs: https://michelnivard.github.io/gptstudio/
+  repo: https://github.com/MichelNivard/gptstudio
+
 - id: measure
   title: measure
   island: chem
-  commits: 621
-  wide: [0.690, 0.755]
-  tall: [0.66, 0.785]
+  commits: 483
+  wide: [0.680, 0.755]
+  tall: [0.66, 0.825]
   blurb: "Brings spectra and chromatograms into tidymodels, so preprocessing becomes a recipe step you can tune and resample."
   code: |-
     recipe(water ~ ., data = meats_long) |>
@@ -152,29 +165,31 @@
   docs: https://jameshwade.github.io/measure/dev
   repo: https://github.com/JamesHWade/measure
 
+- id: measure-service
+  title: measure-service
+  island: chem
+  commits: 431
+  wide: [0.800, 0.710]
+  tall: [0.85, 0.745]
+  blurb: "A Python MCP server connecting AI agents to measure and measure.sec: chromatograms, spectra, polymer molecular weights, and experiment records."
+  code: |-
+    python -m pip install .
+    python -m measure_service
+  docs: https://jameshwade.github.io/measure-service/
+  repo: https://github.com/JamesHWade/measure-service
+
 - id: measure-sec
   title: measure.sec
   island: chem
   commits: 229
-  wide: [0.795, 0.715]
-  tall: [0.87, 0.725]
+  wide: [0.865, 0.815]
+  tall: [0.85, 0.905]
   blurb: "Size-exclusion chromatography for measure: detector delays, calibration, and molecular weight."
   code: |-
     pak::pak(c("JamesHWade/measure",
                "JamesHWade/measure.sec"))
   docs: https://jameshwade.github.io/measure.sec/
   repo: https://github.com/JamesHWade/measure.sec
-
-- id: van-deemter-lab
-  title: van-deemter-lab
-  island: chem
-  commits: 9
-  wide: [0.872, 0.81]
-  tall: [0.84, 0.9]
-  blurb: "A teaching app, in Shiny for Python, that shows how flow rate changes a separation. The flow control on this map runs on its default column."
-  code: |-
-    shiny run --reload app.py
-  repo: https://github.com/JamesHWade/van-deemter-lab
 
 - id: spaceship-earth
   title: Spaceship Earth

@@ -36,7 +36,7 @@ Deployment is automated: push to `main` triggers GitHub Actions → Quarto rende
 
 ### The homepage map
 
-The map treats the projects as a two-dimensional chromatogram. Each project is a peak, and its height comes from its commit count.
+The map treats the projects as a two-dimensional chromatogram. Each project is a peak, and its height comes from its commit count over the past 12 months.
 
 - **`assets/terrain.js`** — WebGL2 renderer (`window.Terrain`) in three passes: height field (peaks, then slope-following erosion), shaded relief, then water, weather, and night lights. It knows nothing about projects or the page
 - **`assets/atlas.js`** — Everything around the terrain: layout, camera, scan line and chromatogram trace, the pale ridge behind it (the whole map summed to one dimension), flow-rate control, field sheets, canoe, landmarks
